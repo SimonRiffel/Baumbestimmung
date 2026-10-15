@@ -26,3 +26,4 @@ class LogicController : ViewModel() {
     suspend fun showNextQuestion () {}
 
     suspend fun eliminateTrees() {}
+}
