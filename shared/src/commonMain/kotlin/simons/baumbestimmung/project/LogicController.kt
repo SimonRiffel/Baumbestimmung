@@ -19,7 +19,6 @@ class LogicController : ViewModel() {
         var treeList = result.toMutableList()
 
         return treeList
-
     }
 
     suspend fun searchNextQuestion () {}
