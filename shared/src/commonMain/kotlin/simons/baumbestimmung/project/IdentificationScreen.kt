@@ -26,16 +26,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import kotlinx.coroutines.launch
-
 
 @Composable
 fun IdentificationScreen(
     navController: NavController,
-
     ) {
     val questionViewModel = createViewModel<QuestionViewModel>()
     val questionUiState by questionViewModel.uiState.collectAsStateWithLifecycle()

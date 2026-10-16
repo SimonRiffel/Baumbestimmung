@@ -7,13 +7,17 @@ class LogicController {
     val dbController = DBController()
     var askedQuestionList = mutableListOf<CharacteristicEntity>()
 
-
-
+    /**
+     * Funktion um alle TreeChars zu laden für "Start"
+     */
     suspend fun loadAllTreeCharacters (): List<TreeCharacteristicEntity>  {
         dbController.getallTrees()
         return dbController.getallTrees()
     }
 
+    /**
+     * Funktion um die nächste frage zu finden
+     */
     suspend fun findNextQuestion (possibleTreeList: List<TreeCharacteristicEntity>): CharacteristicEntity {
         val previousQuestionIds =  mutableListOf<Int>()
         var questionScoreList = mutableMapOf<Int, Int>()

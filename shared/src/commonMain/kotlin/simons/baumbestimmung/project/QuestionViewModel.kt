@@ -1,14 +1,10 @@
 package simons.baumbestimmung.project
 
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlin.collections.emptyList
-import androidx.compose.runtime.*
 import kotlinx.coroutines.flow.StateFlow
 
 class QuestionViewModel (
@@ -32,7 +28,6 @@ class QuestionViewModel (
                 possibleTreeCharacteristic = _posibleTreeCharacteristicList,
                 nextQuestion = _nextQuestion.question
             )
-            println(_nextQuestion.question)
         }
     }
 
