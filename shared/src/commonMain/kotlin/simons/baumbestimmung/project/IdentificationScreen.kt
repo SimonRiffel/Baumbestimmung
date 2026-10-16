@@ -36,7 +36,7 @@ fun IdentificationScreen(
     navController: NavController,
     ) {
 
-    val questionViewModel: QuestionViewModel = viewModel()
+    val questionViewModel = createViewModel<QuestionViewModel>()
     val questionUiState: QuestionUiState
     val coroutineScope = rememberCoroutineScope()
     var question  by remember { mutableStateOf("Frage") }

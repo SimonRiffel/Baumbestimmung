@@ -7,34 +7,28 @@ class LogicController {
     val dbController = DBController()
     var askedQuestionList = mutableListOf<CharacteristicEntity>()
 
+
+
     suspend fun loadAllTreeCharacters (): List<TreeCharacteristicEntity>  {
         dbController.getallTrees()
         return dbController.getallTrees()
     }
-    //ist noch kaputt, ggf wegen datenklassen
+
     suspend fun findNextQuestion (possibleTreeList: List<TreeCharacteristicEntity>): CharacteristicEntity {
         val previousQuestionIds =  mutableListOf<Int>()
         var questionScoreList = mutableMapOf<Int, Int>()
-
-
-
         //Ids aus Asked Questions holen
         for(askedQuestion in askedQuestionList) {
             previousQuestionIds.add(askedQuestion.characteristicId)
         }
-
-
         // DAS MUSS ICH GROUPIEREN! NACH EIGENSCHAFTEN UND DAN NDIE GROUPOERTEN EIGENSCHAFTEN DURCHGEHEN!
         val groupedCharcteristitcs = possibleTreeList.groupBy { it.characteristicId }
 
         for((characteristicId, entries) in groupedCharcteristitcs) {
             //Wenn Frage schonmal gefragt: schleife überspringen
-
-
             if (characteristicId in previousQuestionIds) {
                 continue
             }
-
             //sonst score Berechnen
             var score = 0
             for (entry in entries) {
@@ -44,11 +38,9 @@ class LogicController {
                     score--
                 }
             }
-
             println("${characteristicId}: ${score}")
-
-                //wenn Score so groß wie die möglichen Bäume sind alle gleich => muss nicht gefragt werden
-            if (score.absoluteValue == possibleTreeList.size) {
+            //wenn Score so groß wie die möglichen Bäume sind alle gleich => muss nicht gefragt werden
+            if (score.absoluteValue === possibleTreeList.size) {
                 val allTheSame =
                     dbController.getCharacteristicById(characteristicId)
                 askedQuestionList.add(allTheSame)
@@ -56,15 +48,12 @@ class LogicController {
             }
                 //betrag von Score bilden und speichern
                 questionScoreList[characteristicId] = score.absoluteValue
-
         }
-
         //liefert besten Score
         val bestScore = questionScoreList.minByOrNull { it.value }
         val nextId = bestScore!!.key
         val nextQuestion = dbController.getCharacteristicById(nextId)
         askedQuestionList.add(nextQuestion)
-
         return nextQuestion
     }
 }
