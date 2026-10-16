@@ -25,34 +25,37 @@ class LogicController {
 
 
         // DAS MUSS ICH GROUPIEREN! NACH EIGENSCHAFTEN UND DAN NDIE GROUPOERTEN EIGENSCHAFTEN DURCHGEHEN!
+        val groupedCharcteristitcs = possibleTreeList.groupBy { it.characteristicId }
 
-        for(characteristic: TreeCharacteristicEntity in possibleTreeList) {
+        for((characteristicId, entries) in groupedCharcteristitcs) {
             //Wenn Frage schonmal gefragt: schleife überspringen
-            if (characteristic.characteristicId in previousQuestionIds) {
+
+
+            if (characteristicId in previousQuestionIds) {
                 continue
             }
 
             //sonst score Berechnen
             var score = 0
-            for (tree in possibleTreeList) {
-                if (tree.hasCharacteristic == true) {
+            for (entry in entries) {
+                if (entry.hasCharacteristic === true) {
                     score++
-                } else if (tree.hasCharacteristic == false) {
+                } else if (entry.hasCharacteristic === false) {
                     score--
                 }
             }
 
-            println("${characteristic.characteristicId}: ${score}")
+            println("${characteristicId}: ${score}")
 
                 //wenn Score so groß wie die möglichen Bäume sind alle gleich => muss nicht gefragt werden
-            if (score == possibleTreeList.size) {
+            if (score.absoluteValue == possibleTreeList.size) {
                 val allTheSame =
-                    dbController.getCharacteristicById(characteristic.characteristicId)
+                    dbController.getCharacteristicById(characteristicId)
                 askedQuestionList.add(allTheSame)
                 continue
             }
                 //betrag von Score bilden und speichern
-                questionScoreList[characteristic.characteristicId] = score.absoluteValue
+                questionScoreList[characteristicId] = score.absoluteValue
 
         }
 
