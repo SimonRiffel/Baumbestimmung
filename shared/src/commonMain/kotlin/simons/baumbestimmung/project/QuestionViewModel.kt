@@ -9,17 +9,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.collections.emptyList
 import androidx.compose.runtime.*
+import kotlinx.coroutines.flow.StateFlow
 
 class QuestionViewModel (
     val logicController : LogicController = LogicController()
 ) : ViewModel() {
 
 
-    private val possibleTreeCharacteristicsWritable = MutableStateFlow<List<TreeCharacteristicEntity>>(emptyList())
-    val possibleTreeCharacteristicsReadOnly = possibleTreeCharacteristicsWritable.asStateFlow()
-    private val questionWritable : MutableStateFlow<CharacteristicEntity?> = MutableStateFlow(null)
-    val questionReadOnly = questionWritable.asStateFlow()
-
+    private val _uiState = MutableStateFlow(QuestionUiState())
+    val uiState: StateFlow<QuestionUiState> = _uiState.asStateFlow()
 
 
     init {
@@ -27,42 +25,43 @@ class QuestionViewModel (
          * Setzt die Werte auf "Alle mögliche werte", sodass direkt alle Bäume verfügbar sind.
          */
         viewModelScope.launch {
-            val treeCharacteristicList = logicController.loadAllTreeCharacters()
-            possibleTreeCharacteristicsWritable.value = treeCharacteristicList
+            val _posibleTreeCharacteristicList = logicController.loadAllTreeCharacters()
+            val _nextQuestion = logicController.findNextQuestion(_posibleTreeCharacteristicList)
 
-            val nextQuestion = logicController.findNextQuestion(treeCharacteristicList)
-            questionWritable.value = nextQuestion
-            val question = nextQuestion.question
-
-            println(question)
+            _uiState.value = _uiState.value.copy(
+                possibleTreeCharacteristic = _posibleTreeCharacteristicList,
+                nextQuestion = _nextQuestion.question
+            )
+            println(_nextQuestion.question)
         }
     }
 
+    fun databaseCheck(
+        characteristicId: Int, hasCharacteristic: Boolean
+    ) {
+        viewModelScope.launch {
+            val database = getDatabase()
+            val dao = database.getDao()
 
-
-
-
-
-
-
-
-    suspend fun databaseCheck (
-        characteristicId: Int, hasCharacteristic: Boolean)
-            : MutableList<TreeCharacteristicEntity>
-    {
-        val database = getDatabase()
-        val dao = database.getDao()
-
-        val result: List<TreeCharacteristicEntity> =
-            dao.getTreesWithIdAndCharacteristic(characteristicId, hasCharacteristic)
-        var treeList = result.toMutableList()
-
-        return treeList
+            val result: List<TreeCharacteristicEntity> =
+                dao.getTreesWithIdAndCharacteristic(characteristicId, hasCharacteristic)
+            var treeList = result.toMutableList()
+            _uiState.value = _uiState.value.copy(
+                treeListDBTest = treeList
+            )
+        }
     }
 
-    suspend fun searchNextQuestion () {}
+    fun setAnswer(answer: Boolean) {
+        _uiState.value = _uiState.value.copy(
+            answer = answer
+        )
+    }
 
-    suspend fun showNextQuestion () {}
+
+    suspend fun searchNextQuestion() {}
+
+    suspend fun showNextQuestion() {}
 
     suspend fun eliminateTrees() {}
 }

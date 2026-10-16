@@ -24,6 +24,7 @@ fun AppNavigation () {
 
         composable("identification") {
             IdentificationScreen(navController)
+
         }
 
         composable("tutorial") {

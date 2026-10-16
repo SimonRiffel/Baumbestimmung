@@ -1,23 +1,15 @@
 package simons.baumbestimmung.project
 
-sealed class QuestionUiState (
-    open val possibleTreeCharacteristicReadOnly: List<TreeCharacteristicEntity>
-){
+data class QuestionUiState (
 
 
-    data class DuringIdentification (
-        override val possibleTreeCharacteristicReadOnly: List<TreeCharacteristicEntity>,
-  //      val characteristic: CharacteristicEntity?,
-  //      val characteristicId: Int?,
-        val question: String?,
-  //      val possibleTreeList: List<TreeEntity>?,
-  //      val treeCharacteristic: TreeCharacteristicEntity?,
-  //      val answer : Boolean? = null,
-    ) : QuestionUiState(possibleTreeCharacteristicReadOnly)
+    val possibleTreeCharacteristic: List<TreeCharacteristicEntity> = emptyList(),
+    val treeListDBTest: List<TreeCharacteristicEntity> = emptyList(),
+  //val characteristic: CharacteristicEntity?,
+  //val characteristicId: Int?,
+    val nextQuestion: String? = null,
+  //val possibleTreeList: List<TreeEntity>?,
+  //val treeCharacteristic: TreeCharacteristicEntity?,
+    val answer : Boolean? = null,
+    )
 
-    data class AfterQuestion (
-        override val possibleTreeCharacteristicReadOnly: List<TreeCharacteristicEntity>,
-        val treeList: TreeEntity,
-    ) : QuestionUiState(possibleTreeCharacteristicReadOnly)
-
-}
