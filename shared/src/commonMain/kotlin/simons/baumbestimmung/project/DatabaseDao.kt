@@ -14,11 +14,15 @@ interface DatabaseDao {
     @Query("SELECT treeId FROM treeCharacteristic WHERE characteristicId = :characteristicId AND hasCharacteristic = :hasCharacteristic")
     suspend fun getTreeIdsWithIdAndCharacteristic(characteristicId: Int, hasCharacteristic: Boolean): List<Int>
 
-    @Query("SELECT c.question FROM characteristic c WHERE c.characteristicId = :characteristicId")
-    suspend fun getQuestionById(characteristicId: Int): String
+    @Query("SELECT * FROM characteristic c WHERE c.characteristicId = :characteristicId")
+    suspend fun getQuestionById(characteristicId: Int): CharacteristicEntity
 
     @Query("SELECT t.name, t.latinName FROM tree t WHERE t.treeId = :treeId")
     suspend fun getTreeNameAndLatinNameById(treeId: Int): Pair<String, String?>
+
+    @Query("SELECT * FROM treeCharacteristic")
+    suspend fun getAlltreeCharacteristic(): List<TreeCharacteristicEntity>
+
 
 }
 

@@ -32,89 +32,93 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun IdentificationScreen(navController: NavController) {
-    MaterialTheme {
-        var question by remember { mutableStateOf("Hallo zum Üben") }
-        val logicController: LogicController = viewModel()
-        val coroutineScope = rememberCoroutineScope()
-        var treeList by remember {
-            mutableStateOf<MutableList<TreeCharacteristicEntity>>(
-                mutableListOf()
-            ) }
+fun IdentificationScreen(
+    navController: NavController,
+    ) {
+
+    val questionViewModel: QuestionViewModel = viewModel()
+    val questionUiState: QuestionUiState
+    val coroutineScope = rememberCoroutineScope()
+    var question  by remember { mutableStateOf("Frage") }
+    var treeList by remember {
+        mutableStateOf<MutableList<TreeCharacteristicEntity>>(
+            mutableListOf()
+        ) }
 
 
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize()
-                .padding(30.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+
+    Column(
+        modifier = Modifier
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .safeContentPadding()
+            .fillMaxSize()
+            .padding(30.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(
+        Row(
+            modifier = Modifier
+                .padding(0.dp)
+                .fillMaxHeight(0.3f)) {
+            Text(
+                text = "Frage + ${question}",
                 modifier = Modifier
-                    .padding(0.dp)
-                    .fillMaxHeight(0.3f)) {
-                Text(
-                    text = "Frage + $question",
-                    modifier = Modifier
-                        .border(
-                            1.dp,
-                            color = Color.Blue
-                        )
-                        .fillMaxWidth(0.3f)
-                        .fillMaxHeight(1f)
-                        .background(Color.White))
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth(0.4f)
-                        .background(Color.White)
-                        .border(1.dp, Color.Black)
-                        .fillMaxHeight(1f),
-                    text = "Platzhalter für bild")
-            }
-
-            Row(modifier = Modifier
-                    .padding(20.dp)
-            ) {
-                Button(modifier = Modifier,
-                    onClick = {
-                        val characteristicId = 2
-                        val hasCharacteristic = true
-                        coroutineScope.launch { treeList = logicController.databaseCheck(characteristicId, hasCharacteristic) }},
-                    border = BorderStroke(2.dp, color = Color.Black),)
-                {Text("ja") }
-
-                Button(onClick = {
-                    val characteristicId = 2
-                    val hasCharacteristic = false
-                    coroutineScope.launch { treeList = logicController.databaseCheck(characteristicId, hasCharacteristic) }},
-                    border = BorderStroke(2.dp, color = Color.Black),)
-                { Text("nein") }
-            }
-
-            Button(onClick = { question = "überspringen" },
-                border = BorderStroke(2.dp, color = Color.Black),)
-            { Text("überspringen") }
-
-            Button(border = BorderStroke(2.dp, color = Color.Black),
-                onClick = {
-                    val characteristicId = 1
-                    val hasCharacteristic = true
-                    coroutineScope.launch { treeList = logicController.databaseCheck(characteristicId, hasCharacteristic) }
-                }) {Text("Datenbanktest")}
-
-            LazyColumn(modifier = Modifier
-                    .height(200.dp)
-                    .width(200.dp)
+                    .border(
+                        1.dp,
+                        color = Color.Blue
+                    )
+                    .fillMaxWidth(0.3f)
+                    .fillMaxHeight(1f)
+                    .background(Color.White))
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth(0.4f)
                     .background(Color.White)
-            ) {
-                items(treeList) { tree ->
-                    Card(modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                        elevation = CardDefaults.cardElevation(2.dp)
-                    ) {
+                    .border(1.dp, Color.Black)
+                    .fillMaxHeight(1f),
+                text = "Platzhalter für bild")
+            }
+
+        Row(modifier = Modifier
+            .padding(20.dp)
+        ) {
+            Button(modifier = Modifier,
+                onClick = {
+                    val characteristicId = 2
+                    val hasCharacteristic = true
+                    coroutineScope.launch { treeList = questionViewModel.databaseCheck(characteristicId, hasCharacteristic) }},
+                border = BorderStroke(2.dp, color = Color.Black),)
+            {Text("ja") }
+
+            Button(onClick = {
+                val characteristicId = 2
+                val hasCharacteristic = false
+                coroutineScope.launch { treeList = questionViewModel.databaseCheck(characteristicId, hasCharacteristic) }},
+                border = BorderStroke(2.dp, color = Color.Black),)
+            { Text("nein") }
+        }
+
+        Button(onClick = {question = "überspringen" },
+            border = BorderStroke(2.dp, color = Color.Black),)
+        { Text("überspringen") }
+
+        Button(border = BorderStroke(2.dp, color = Color.Black),
+            onClick = {
+                val characteristicId = 1
+                val hasCharacteristic = true
+                coroutineScope.launch { treeList = questionViewModel.databaseCheck(characteristicId, hasCharacteristic) }
+            }) {Text("Datenbanktest")}
+
+        LazyColumn(modifier = Modifier
+            .height(200.dp)
+            .width(200.dp)
+            .background(Color.White)
+        ) {
+            items(treeList) { tree ->
+                Card(modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp),
+                    elevation = CardDefaults.cardElevation(2.dp)
+                ) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(
                             text = "ID: ${tree.treeId}",
@@ -126,8 +130,7 @@ fun IdentificationScreen(navController: NavController) {
                     }
                 }
             }
-            IdentificationToMainNavigation(navController)
-        }
+        IdentificationToMainNavigation(navController)
     }
 }
 
@@ -149,7 +152,7 @@ fun IdentificationToMainNavigation(
 @Composable
 @Preview
 fun IdentificationScreenPreview() {
-    IdentificationScreen(navController = rememberNavController())
+    IdentificationScreen(navController = rememberNavController(), )
 }
 
 
