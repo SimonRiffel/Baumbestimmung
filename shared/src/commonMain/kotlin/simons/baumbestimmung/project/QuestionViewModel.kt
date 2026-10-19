@@ -27,11 +27,11 @@ class QuestionViewModel (
         )
 
         viewModelScope.launch {
-            val _posibleTreeCharacteristicList = logicController.loadAllTreeCharacters()
+            val _posibleTreeList = logicController.loadAllTreeCharacters()
             val _nextQuestion = logicController.findNextQuestion()
 
             _uiState.value = _uiState.value.copy(
-                possibleTreeCharacteristic = _posibleTreeCharacteristicList,
+                possibleTreeList = _posibleTreeList,
                 nextQuestion = _nextQuestion.question
             )
             setAskedQuestions()
@@ -92,7 +92,7 @@ class QuestionViewModel (
             val database = getDatabase()
             val dao = database.getDao()
 
-            val result: List<TreeCharacteristicEntity> =
+            val result: List<TreeCharacteristic> =
                 dao.getTreesWithIdAndCharacteristic(characteristicId, hasCharacteristic)
             var treeList = result.toMutableList()
             _uiState.value = _uiState.value.copy(

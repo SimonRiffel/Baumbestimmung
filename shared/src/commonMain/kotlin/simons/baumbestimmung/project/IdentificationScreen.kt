@@ -102,34 +102,59 @@ fun IdentificationScreen(
             }) {Text("Datenbanktest")}
 
 
-        LazyColumn(modifier = Modifier
-            .height(200.dp)
-            .width(200.dp)
-            .background(Color.White)
-        ) {
-            items(
-                if(questionUiState.dbTest == true){
-                    questionUiState.treeListDBTest}
-                else {
-                    questionUiState.possibleTreeCharacteristic
-                }
-            ) { tree ->
-                Card(modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                    elevation = CardDefaults.cardElevation(2.dp)
-                ) {
-                    Column(modifier = Modifier.padding(8.dp)) {
-                        Text(
-                            text = "ID: ${tree.treeId}",
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                        Text(text = "Eigenschaft 1: ${tree.characteristicId}")
-                        Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}")
+
+        if (questionUiState.dbTest == true) {
+            LazyColumn(modifier = Modifier
+                .height(200.dp)
+                .width(200.dp)
+                .background(Color.White)
+            ) {
+                items(
+                    questionUiState.treeListDBTest
+                ) { tree ->
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp),
+                        elevation = CardDefaults.cardElevation(2.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text(
+                                text = "ID: ${tree.treeId}",
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                            Text(text = "Eigenschaft 1: ${tree.characteristicId}")
+                            Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}")
                         }
                     }
                 }
             }
+        } else {
+            LazyColumn(modifier = Modifier
+                .height(200.dp)
+                .width(200.dp)
+                .background(Color.White)
+            ) {
+                items(
+                    questionUiState.possibleTreeList
+                ) { tree ->
+                    Card(modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                        elevation = CardDefaults.cardElevation(2.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text(
+                                text = "ID: ${tree.treeId}",
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                            Text(text = "Name: ${tree.name}")
+                            Text(text = "Lateinischer Name: ${tree.latinName}")
+                        }
+                    }
+                }
+            }
+        }
         IdentificationToMainNavigation(navController)
     }
 }

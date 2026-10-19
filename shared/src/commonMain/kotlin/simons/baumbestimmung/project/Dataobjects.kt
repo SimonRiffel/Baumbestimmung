@@ -14,7 +14,7 @@ import androidx.room3.Index
     tableName = "tree",
     indices = [ Index(value = ["name"], unique = true)]
 )
-data class TreeEntity(
+data class Tree(
     @PrimaryKey(autoGenerate = true) val treeId: Int = 0,
     val name: String,
     val latinName: String?,
@@ -31,18 +31,18 @@ data class TreeEntity(
     primaryKeys = ["treeId", "characteristicId"],
     foreignKeys = [
         ForeignKey(
-            entity = TreeEntity::class,
+            entity = Tree::class,
             parentColumns = ["treeId"],
             childColumns = ["treeId"]
         ),
         ForeignKey(
-            entity = CharacteristicEntity::class,
+            entity = Characteristic::class,
             parentColumns = ["characteristicId"],
             childColumns = ["characteristicId"]
         )
     ]
 )
-data class TreeCharacteristicEntity(
+data class TreeCharacteristic(
     val treeId: Int,
     val characteristicId: Int,
     @ColumnInfo(defaultValue = "0") val hasCharacteristic: Boolean,
@@ -53,7 +53,7 @@ data class TreeCharacteristicEntity(
  * Datenbankklasse für Eigenschaften
  */
 @Entity(tableName = "characteristic")
-data class CharacteristicEntity(
+data class Characteristic(
     @PrimaryKey val characteristicId: Int,
     val question: String,
     val pictureURL: String?,

@@ -6,24 +6,25 @@ class LogicController {
 
     val dbController = DBController()
 
-    var askedQuestionList = mutableListOf<CharacteristicEntity>()
-    var possibleTreesList : List<TreeCharacteristicEntity> = emptyList()
-    var actualQuestion : CharacteristicEntity? = null
+    var askedQuestionList = mutableListOf<Characteristic>()
+    var possibleTreesList : List<TreeCharacteristic> = emptyList()
+    var actualQuestion : Characteristic? = null
 
     /**
      * Funktion um alle TreeChars zu laden für "Start"
      */
-    suspend fun loadAllTreeCharacters (): List<TreeCharacteristicEntity>  {
-        val allTreeChars = dbController.getallTrees()
+    suspend fun loadAllTreeCharacters (): List<Tree>  {
+        val allTreeChars = dbController.getAllTreeCharacteristics()
+        val allTree = dbController.getAllTrees()
         possibleTreesList = allTreeChars
-        return allTreeChars
+        return allTree
 
     }
 
     /**
      * Funktion um die nächste frage zu finden
      */
-    suspend fun findNextQuestion (): CharacteristicEntity {
+    suspend fun findNextQuestion (): Characteristic {
         val previousQuestionIds =  mutableListOf<Int>()
         var questionScoreList = mutableMapOf<Int, Int>()
 
@@ -64,7 +65,7 @@ class LogicController {
         return nextQuestion
     }
 
-    fun setScore (CharToScore: List<TreeCharacteristicEntity>) : Int {
+    fun setScore (CharToScore: List<TreeCharacteristic>) : Int {
         var score = 0
         for (entry in CharToScore) {
             if (entry.hasCharacteristic === true) {
@@ -77,5 +78,11 @@ class LogicController {
     }
 
 
+    suspend fun eliminateTreesByAnswer(userAnswer: Boolean): List<TreeCharacteristic> {
+
+
+
+        return possibleTreesList
+    }
 
 }
