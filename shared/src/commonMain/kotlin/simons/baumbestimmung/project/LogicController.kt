@@ -45,25 +45,21 @@ class LogicController {
             }
 
             var score = setScore(entries)
-
-            println("ScoreCharID(${characteristicId}): ${score}")
-
+            println("Score $characteristicId: $score")
+            println(treeListForUI.size)
             //wenn Score so groß wie die möglichen Bäume sind alle gleich => muss nicht gefragt werden
-            if (score.absoluteValue == possibleTreeCharList.size) {
+            if (score == treeListForUI.size) {
                 val allTheSame =
                     dbController.getCharacteristicById(characteristicId)
                 askedQuestionList.add(allTheSame)
                 continue
             }
-
             questionScoreList[characteristicId] = score
         }
 
         val bestScore = questionScoreList.minByOrNull { it.value }
         val nextId = bestScore!!.key
-        val nextQuestion =
-            dbController.getCharacteristicById(nextId)
-
+        val nextQuestion = dbController.getCharacteristicById(nextId)
         askedQuestionList.add(nextQuestion)
         actualQuestion = nextQuestion
         return nextQuestion
@@ -94,10 +90,10 @@ class LogicController {
         possibleTreeCharList = possibleTreeCharList.filter { it.treeId in validTreeIds }.toMutableList()
         treeListForUI = treeListForUI.filter { it.treeId in validTreeIds }.toMutableList()
 
-        findNextQuestion()
-
-        println("Possible Trees: ${possibleTreeCharList.size}")
-
+        if (treeListForUI.size !=1) {
+            findNextQuestion()
+        }
         return treeListForUI
     }
+
 }

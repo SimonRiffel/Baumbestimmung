@@ -65,10 +65,6 @@ class QuestionViewModel (
         println("Asked Questions: ${uiState.value.askedQuestions.size}")
     }
 
-
-
-
-
     fun handleAnswer(userAnswer: Boolean) {
 
         viewModelScope.launch {
@@ -83,12 +79,14 @@ class QuestionViewModel (
         }
     }
 
-
-    suspend fun searchNextQuestion() {}
-
-
-    suspend fun showNextQuestion() {}
-
+    fun handleSkip() {
+        viewModelScope.launch {
+            logicController.findNextQuestion()
+            _uiState.value = _uiState.value.copy(
+                nextQuestion = logicController.actualQuestion!!.question
+            )
+        }
+    }
 
 
 

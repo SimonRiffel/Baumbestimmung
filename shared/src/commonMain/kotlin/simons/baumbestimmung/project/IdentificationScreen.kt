@@ -91,8 +91,11 @@ fun IdentificationScreen(
         }
 
 
-        Button(onClick = {},
-            border = BorderStroke(2.dp, color = Color.Black),)
+        Button(
+            border = BorderStroke(2.dp, color = Color.Black),
+            onClick = {
+                questionViewModel.handleSkip()
+            },)
         { Text("überspringen") }
 
 
