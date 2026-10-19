@@ -28,11 +28,12 @@ class QuestionViewModel (
 
         viewModelScope.launch {
             val _posibleTreeList = logicController.loadAllTreeCharacters()
-            val _nextQuestion = logicController.findNextQuestion()
+            logicController.findNextQuestion()
+            val _nextQuestion = logicController.actualQuestion
 
             _uiState.value = _uiState.value.copy(
                 possibleTreeList = _posibleTreeList,
-                nextQuestion = _nextQuestion.question
+                nextQuestion = _nextQuestion!!.question
             )
             setAskedQuestions()
         }
@@ -65,7 +66,22 @@ class QuestionViewModel (
     }
 
 
-    suspend fun eliminateTrees() {}
+
+
+
+    fun handleAnswer(userAnswer: Boolean) {
+
+        viewModelScope.launch {
+            val _posibleTreeList= logicController.eliminateTreesByAnswer(userAnswer)
+            val _nextQuestion = logicController.actualQuestion
+
+            _uiState.value = _uiState.value.copy(
+                possibleTreeList = _posibleTreeList,
+                nextQuestion = _nextQuestion!!.question
+            )
+            setAskedQuestions()
+        }
+    }
 
 
     suspend fun searchNextQuestion() {}
@@ -92,7 +108,7 @@ class QuestionViewModel (
             val database = getDatabase()
             val dao = database.getDao()
 
-            val result: List<TreeCharacteristic> =
+            val result: List<TreeChars> =
                 dao.getTreesWithIdAndCharacteristic(characteristicId, hasCharacteristic)
             var treeList = result.toMutableList()
             _uiState.value = _uiState.value.copy(

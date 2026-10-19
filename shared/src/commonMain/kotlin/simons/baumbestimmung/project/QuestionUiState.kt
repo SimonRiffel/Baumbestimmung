@@ -4,7 +4,7 @@ data class QuestionUiState (
 
 
     val possibleTreeList: List<Tree> = emptyList(),
-    val treeListDBTest: List<TreeCharacteristic> = emptyList(),
+    val treeListDBTest: List<TreeChars> = emptyList(),
     val dbTest: Boolean? = null,
   //val characteristic: CharacteristicEntity?,
   //val characteristicId: Int?,

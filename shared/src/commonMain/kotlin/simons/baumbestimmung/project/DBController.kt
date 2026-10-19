@@ -6,8 +6,8 @@ class DBController {
     val dao = database.getDao()
 
 
-    suspend fun getAllTreeCharacteristics(): List<TreeCharacteristic>  {
-        val allTrees: List<TreeCharacteristic> = dao.getAllTreeCharacteristic()
+    suspend fun getAllTreeCharacteristics(): List<TreeChars>  {
+        val allTrees: List<TreeChars> = dao.getAllTreeCharacteristic()
         return allTrees
     }
 
@@ -20,5 +20,16 @@ class DBController {
         val allTrees: List<Tree> = dao.getAllTrees()
         return allTrees
     }
+
+    suspend fun getTreeCharsByCharacteristic(characteristicId: Int, hasCharacteristic: Boolean): List<TreeChars> {
+        val treeChars: List<TreeChars> = dao.getTreeCharsByCharacteristic(characteristicId, hasCharacteristic)
+        return treeChars
+    }
+
+    suspend fun getTreesById(treeId: Int): List<Tree> {
+        val trees: List<Tree> = dao.getTreesById(treeId)
+        return trees
+    }
+
 }
 

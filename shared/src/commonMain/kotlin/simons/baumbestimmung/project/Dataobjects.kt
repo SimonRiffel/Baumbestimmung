@@ -42,7 +42,7 @@ data class Tree(
         )
     ]
 )
-data class TreeCharacteristic(
+data class TreeChars(
     val treeId: Int,
     val characteristicId: Int,
     @ColumnInfo(defaultValue = "0") val hasCharacteristic: Boolean,

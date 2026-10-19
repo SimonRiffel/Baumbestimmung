@@ -13,7 +13,7 @@ import androidx.room3.RoomDatabaseConstructor
     entities = [
         Tree::class,
         Characteristic::class,
-        TreeCharacteristic::class,
+        TreeChars::class,
     ],
     version = 1,
 )

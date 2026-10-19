@@ -1,5 +1,6 @@
 package simons.baumbestimmung.project
 
+import kotlinx.coroutines.coroutineScope
 import kotlin.math.absoluteValue
 
 class LogicController {
@@ -7,7 +8,8 @@ class LogicController {
     val dbController = DBController()
 
     var askedQuestionList = mutableListOf<Characteristic>()
-    var possibleTreesList : List<TreeCharacteristic> = emptyList()
+    var possibleTreeCharList = mutableListOf<TreeChars>()
+
     var actualQuestion : Characteristic? = null
 
     /**
@@ -16,9 +18,8 @@ class LogicController {
     suspend fun loadAllTreeCharacters (): List<Tree>  {
         val allTreeChars = dbController.getAllTreeCharacteristics()
         val allTree = dbController.getAllTrees()
-        possibleTreesList = allTreeChars
+        possibleTreeCharList = allTreeChars.toMutableList()
         return allTree
-
     }
 
     /**
@@ -34,7 +35,7 @@ class LogicController {
         }
 
         // DAS MUSS ICH GROUPIEREN! NACH EIGENSCHAFTEN UND DAN NDIE GROUPOERTEN EIGENSCHAFTEN DURCHGEHEN!
-        val groupedCharcteristitcs = possibleTreesList.groupBy { it.characteristicId }
+        val groupedCharcteristitcs = possibleTreeCharList.groupBy { it.characteristicId }
 
         //Wenn Frage schonmal gefragt: schleifendurchgang überspringen
         for((characteristicId, entries) in groupedCharcteristitcs) {
@@ -47,7 +48,7 @@ class LogicController {
             println("ScoreCharID(${characteristicId}): ${score}")
 
             //wenn Score so groß wie die möglichen Bäume sind alle gleich => muss nicht gefragt werden
-            if (score.absoluteValue === possibleTreesList.size) {
+            if (score.absoluteValue == possibleTreeCharList.size) {
                 val allTheSame =
                     dbController.getCharacteristicById(characteristicId)
                 askedQuestionList.add(allTheSame)
@@ -59,18 +60,22 @@ class LogicController {
 
         val bestScore = questionScoreList.minByOrNull { it.value }
         val nextId = bestScore!!.key
-        val nextQuestion = dbController.getCharacteristicById(nextId)
+        val nextQuestion =
+            dbController.getCharacteristicById(nextId)
+
         askedQuestionList.add(nextQuestion)
         actualQuestion = nextQuestion
         return nextQuestion
     }
 
-    fun setScore (CharToScore: List<TreeCharacteristic>) : Int {
+
+
+    fun setScore (CharToScore: List<TreeChars>) : Int {
         var score = 0
         for (entry in CharToScore) {
-            if (entry.hasCharacteristic === true) {
+            if (entry.hasCharacteristic == true) {
                 score++
-            } else if (entry.hasCharacteristic === false) {
+            } else if (entry.hasCharacteristic == false) {
                 score--
             }
         }
@@ -78,11 +83,25 @@ class LogicController {
     }
 
 
-    suspend fun eliminateTreesByAnswer(userAnswer: Boolean): List<TreeCharacteristic> {
+    suspend fun eliminateTreesByAnswer(userAnswer: Boolean): List<Tree> {
 
+        val questionId = actualQuestion!!.characteristicId
+        val treesWithChosenChar = dbController.getTreeCharsByCharacteristic(questionId, userAnswer)
 
+        val validTreeIds = treesWithChosenChar.map {it.treeId}.toSet()
 
-        return possibleTreesList
+        possibleTreeCharList = possibleTreeCharList.filter { it.treeId in validTreeIds }.toMutableList()
+
+        findNextQuestion()
+
+        println("Possible Trees: ${possibleTreeCharList.size}")
+
+        val possibleTreeList = mutableListOf<Tree>()
+
+        for(treeChar in possibleTreeCharList) {
+            val tree = dbController.getTreesById(treeChar.treeId)
+            possibleTreeList.addAll(tree)
+        }
+        return possibleTreeList
     }
-
 }
