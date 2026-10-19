@@ -14,26 +14,80 @@ class QuestionViewModel (
 
     private val _uiState = MutableStateFlow(QuestionUiState())
     val uiState: StateFlow<QuestionUiState> = _uiState.asStateFlow()
+    var _dbTest = false
 
 
     init {
         /**
          * Setzt die Werte auf "Alle mögliche werte", sodass direkt alle Bäume verfügbar sind.
          */
+        _dbTest = false
+        _uiState.value = _uiState.value.copy(
+            dbTest = _dbTest
+        )
+
         viewModelScope.launch {
             val _posibleTreeCharacteristicList = logicController.loadAllTreeCharacters()
-            val _nextQuestion = logicController.findNextQuestion(_posibleTreeCharacteristicList)
+            val _nextQuestion = logicController.findNextQuestion()
 
             _uiState.value = _uiState.value.copy(
                 possibleTreeCharacteristic = _posibleTreeCharacteristicList,
                 nextQuestion = _nextQuestion.question
             )
+            setAskedQuestions()
         }
     }
 
+
+    /**
+     * Methode um ANtwort in UI-State zu setzen
+     */
+    fun setAnswer(answer: Boolean) {
+        _uiState.value = _uiState.value.copy(
+            answer = answer
+        )
+        println("Gewählte Antwort im UIState:  ${uiState.value.answer}")
+        _dbTest = false
+        _uiState.value = _uiState.value.copy(
+            dbTest = _dbTest
+        )
+        println("DBTEST: ${uiState.value.dbTest}")
+    }
+
+    /**
+     * Methode um die Gefragte Fragen in UI-State zu setzen
+     */
+    fun setAskedQuestions() {
+        _uiState.value = _uiState.value.copy(
+            askedQuestions = logicController.askedQuestionList
+        )
+        println("Asked Questions: ${uiState.value.askedQuestions.size}")
+    }
+
+
+    suspend fun eliminateTrees() {}
+
+
+    suspend fun searchNextQuestion() {}
+
+
+    suspend fun showNextQuestion() {}
+
+
+
+
+    /**
+     * Methode zum testen der DB
+     */
     fun databaseCheck(
         characteristicId: Int, hasCharacteristic: Boolean
     ) {
+        _dbTest = true
+        _uiState.value = _uiState.value.copy(
+            dbTest = _dbTest
+        )
+        println("DBTEST: ${uiState.value.dbTest}")
+
         viewModelScope.launch {
             val database = getDatabase()
             val dao = database.getDao()
@@ -46,17 +100,4 @@ class QuestionViewModel (
             )
         }
     }
-
-    fun setAnswer(answer: Boolean) {
-        _uiState.value = _uiState.value.copy(
-            answer = answer
-        )
-    }
-
-
-    suspend fun searchNextQuestion() {}
-
-    suspend fun showNextQuestion() {}
-
-    suspend fun eliminateTrees() {}
 }

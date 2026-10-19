@@ -56,12 +56,12 @@ fun IdentificationScreen(
                         1.dp,
                         color = Color.Blue
                     )
-                    .fillMaxWidth(0.3f)
+                    .fillMaxWidth(0.4f)
                     .fillMaxHeight(1f)
                     .background(Color.White))
             Text(
                 modifier = Modifier
-                    .fillMaxWidth(0.4f)
+                    .fillMaxWidth(0.5f)
                     .background(Color.White)
                     .border(1.dp, Color.Black)
                     .fillMaxHeight(1f),
@@ -83,8 +83,9 @@ fun IdentificationScreen(
             Button(
                 border = BorderStroke(2.dp, color = Color.Black),
                 onClick = {
-                questionViewModel.setAnswer(false) },)
-            { Text("nein") }
+                questionViewModel.setAnswer(false)
+                }
+            ) { Text("nein") }
         }
 
 
@@ -106,7 +107,13 @@ fun IdentificationScreen(
             .width(200.dp)
             .background(Color.White)
         ) {
-            items(questionUiState.treeListDBTest) { tree ->
+            items(
+                if(questionUiState.dbTest == true){
+                    questionUiState.treeListDBTest}
+                else {
+                    questionUiState.possibleTreeCharacteristic
+                }
+            ) { tree ->
                 Card(modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp),
