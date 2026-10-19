@@ -9,7 +9,7 @@ class LogicController {
 
     var askedQuestionList = mutableListOf<Characteristic>()
     var possibleTreeCharList = mutableListOf<TreeChars>()
-
+    var treeListForUI = mutableListOf<Tree> ()
     var actualQuestion : Characteristic? = null
 
     /**
@@ -19,6 +19,7 @@ class LogicController {
         val allTreeChars = dbController.getAllTreeCharacteristics()
         val allTree = dbController.getAllTrees()
         possibleTreeCharList = allTreeChars.toMutableList()
+        treeListForUI = allTree.toMutableList()
         return allTree
     }
 
@@ -91,17 +92,12 @@ class LogicController {
         val validTreeIds = treesWithChosenChar.map {it.treeId}.toSet()
 
         possibleTreeCharList = possibleTreeCharList.filter { it.treeId in validTreeIds }.toMutableList()
+        treeListForUI = treeListForUI.filter { it.treeId in validTreeIds }.toMutableList()
 
         findNextQuestion()
 
         println("Possible Trees: ${possibleTreeCharList.size}")
 
-        val possibleTreeList = mutableListOf<Tree>()
-
-        for(treeChar in possibleTreeCharList) {
-            val tree = dbController.getTreesById(treeChar.treeId)
-            possibleTreeList.addAll(tree)
-        }
-        return possibleTreeList
+        return treeListForUI
     }
 }
