@@ -15,6 +15,13 @@ class QuestionViewModel (
     private val _uiState = MutableStateFlow(QuestionUiState())
     val uiState: StateFlow<QuestionUiState> = _uiState.asStateFlow()
     var _dbTest = false
+    var _possibleTreeList: List<Tree> = emptyList()
+    var _askedQuestions: List<Characteristic> = emptyList()
+
+    var _nextQuestion : Characteristic? = null
+
+
+
 
 
     init {
@@ -27,15 +34,10 @@ class QuestionViewModel (
         )
 
         viewModelScope.launch {
-            val _posibleTreeList = logicController.loadAllTreeCharacters()
-            logicController.findNextQuestion()
-            val _nextQuestion = logicController.actualQuestion
 
-            _uiState.value = _uiState.value.copy(
-                possibleTreeList = _posibleTreeList,
-                nextQuestion = _nextQuestion!!.question
-            )
+            onClickRestart()
             setAskedQuestions()
+
         }
     }
 
@@ -75,6 +77,11 @@ class QuestionViewModel (
                 possibleTreeList = _posibleTreeList,
                 nextQuestion = _nextQuestion!!.question
             )
+            if (_posibleTreeList.size == 1) {
+                _uiState.value = _uiState.value.copy(
+                    treeFound = true
+                )
+            }
             setAskedQuestions()
         }
     }
@@ -85,6 +92,25 @@ class QuestionViewModel (
             _uiState.value = _uiState.value.copy(
                 nextQuestion = logicController.actualQuestion!!.question
             )
+        }
+    }
+
+    fun onClickRestart() {
+        viewModelScope.launch {
+
+            logicController.onRestart()
+
+            _askedQuestions = emptyList<Characteristic>()
+            _possibleTreeList = logicController.treeListForUI
+            _nextQuestion = logicController.actualQuestion
+
+            _uiState.value = _uiState.value.copy(
+                treeFound = false,
+                possibleTreeList = _possibleTreeList,
+                nextQuestion = _nextQuestion!!.question,
+                askedQuestions = _askedQuestions
+                )
+            setAskedQuestions()
         }
     }
 

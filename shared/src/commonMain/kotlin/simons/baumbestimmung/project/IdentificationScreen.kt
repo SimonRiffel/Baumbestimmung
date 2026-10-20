@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -50,7 +51,7 @@ fun IdentificationScreen(
                 .padding(0.dp)
                 .fillMaxHeight(0.3f)) {
             Text(
-                text = "${questionUiState.nextQuestion.toString()}+ ${questionUiState.answer}",
+                text = questionUiState.nextQuestion.toString(),
                 modifier = Modifier
                     .border(
                         1.dp,
@@ -68,95 +69,125 @@ fun IdentificationScreen(
                 text = "Platzhalter für bild")
             }
 
+        if (!questionUiState.treeFound) {
+            Row(
+                modifier = Modifier
+                    .padding(20.dp)
+            ) {
+                Button(
+                    modifier = Modifier,
+                    border = BorderStroke(2.dp, color = Color.Black),
+                    onClick = {
+                        questionViewModel.setAnswer(true)
+                        questionViewModel.handleAnswer(true)
+                    })
+                { Text("ja") }
 
-        Row(modifier = Modifier
-            .padding(20.dp)
-        ) {
-            Button(modifier = Modifier,
-                border = BorderStroke(2.dp, color = Color.Black),
-                onClick = {
-                    questionViewModel.setAnswer(true)
-                    questionViewModel.handleAnswer(true)
-                })
-            {Text("ja") }
+
+                Button(
+                    border = BorderStroke(2.dp, color = Color.Black),
+                    onClick = {
+                        questionViewModel.setAnswer(false)
+                        questionViewModel.handleAnswer(false)
+                    }
+                ) { Text("nein") }
+            }
 
 
             Button(
                 border = BorderStroke(2.dp, color = Color.Black),
                 onClick = {
-                    questionViewModel.setAnswer(false)
-                    questionViewModel.handleAnswer(false)
+                    questionViewModel.handleSkip()
+                },
+            )
+            { Text("überspringen") }
+
+
+            Button(
+                border = BorderStroke(2.dp, color = Color.Black),
+                onClick = {
+                    val characteristicId = 1
+                    val hasCharacteristic = true
+                    questionViewModel.databaseCheck(characteristicId, hasCharacteristic)
+                }) { Text("Datenbanktest") }
+
+
+
+            if (questionUiState.dbTest == true) {
+                LazyColumn(
+                    modifier = Modifier
+                        .height(200.dp)
+                        .width(200.dp)
+                        .background(Color.White)
+                ) {
+                    items(
+                        questionUiState.treeListDBTest
+                    ) { tree ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            elevation = CardDefaults.cardElevation(2.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(8.dp)) {
+                                Text(
+                                    text = "ID: ${tree.treeId}",
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                                Text(text = "Eigenschaft 1: ${tree.characteristicId}")
+                                Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}")
+                            }
+                        }
+                    }
                 }
-            ) { Text("nein") }
-        }
-
-
-        Button(
-            border = BorderStroke(2.dp, color = Color.Black),
-            onClick = {
-                questionViewModel.handleSkip()
-            },)
-        { Text("überspringen") }
-
-
-        Button(border = BorderStroke(2.dp, color = Color.Black),
-            onClick = {
-                val characteristicId = 1
-                val hasCharacteristic = true
-                questionViewModel.databaseCheck(characteristicId, hasCharacteristic)
-            }) {Text("Datenbanktest")}
-
-
-
-        if (questionUiState.dbTest == true) {
-            LazyColumn(modifier = Modifier
-                .height(200.dp)
-                .width(200.dp)
-                .background(Color.White)
-            ) {
-                items(
-                    questionUiState.treeListDBTest
-                ) { tree ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        elevation = CardDefaults.cardElevation(2.dp)
-                    ) {
-                        Column(modifier = Modifier.padding(8.dp)) {
-                            Text(
-                                text = "ID: ${tree.treeId}",
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                            Text(text = "Eigenschaft 1: ${tree.characteristicId}")
-                            Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}")
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .height(200.dp)
+                        .width(200.dp)
+                        .background(Color.White)
+                ) {
+                    items(
+                        questionUiState.possibleTreeList
+                    ) { tree ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            elevation = CardDefaults.cardElevation(2.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(8.dp)) {
+                                Text(
+                                    text = "ID: ${tree.treeId}",
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                                Text(text = "Name: ${tree.name}")
+                                Text(text = "Lateinischer Name: ${tree.latinName}")
+                            }
                         }
                     }
                 }
             }
-        } else {
-            LazyColumn(modifier = Modifier
-                .height(200.dp)
-                .width(200.dp)
-                .background(Color.White)
+        } else if (questionUiState.treeFound) {
+            Card (
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 50.dp),
+                elevation = CardDefaults.cardElevation(2.dp)
             ) {
-                items(
-                    questionUiState.possibleTreeList
-                ) { tree ->
-                    Card(modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                        elevation = CardDefaults.cardElevation(2.dp)
-                    ) {
-                        Column(modifier = Modifier.padding(8.dp)) {
-                            Text(
-                                text = "ID: ${tree.treeId}",
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                            Text(text = "Name: ${tree.name}")
-                            Text(text = "Lateinischer Name: ${tree.latinName}")
-                        }
-                    }
+                Column(modifier = Modifier.padding(8.dp)) {
+                    Text(
+                    text = "Herzlichen Glückwunsch, der Baum wurde gefunden!",
+                    )
+                    Text(text = "Lateinischer Name: ${questionUiState.possibleTreeList[0].latinName}")
+                    Text(text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}")
+                    Button(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        border = BorderStroke(2.dp, color = Color.Black),
+                        onClick = {
+                            questionViewModel.onClickRestart()
+                        }) { Text("Neue Identifikation") }
                 }
             }
         }

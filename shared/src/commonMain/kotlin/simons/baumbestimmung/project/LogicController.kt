@@ -96,4 +96,14 @@ class LogicController {
         return treeListForUI
     }
 
+    suspend fun onRestart () {
+        askedQuestionList.clear()
+        possibleTreeCharList.clear()
+        treeListForUI.clear()
+        actualQuestion = null
+
+        loadAllTreeCharacters()
+        findNextQuestion()
+    }
+
 }
