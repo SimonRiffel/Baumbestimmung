@@ -29,7 +29,6 @@ class QuestionViewModel (
         viewModelScope.launch {
             onClickRestart()
             setAskedQuestions()
-
         }
     }
 
@@ -60,7 +59,6 @@ class QuestionViewModel (
                 nextQuestion = _nextQuestion!!.question
             )
             setAskedQuestions()
-            println("Asked Questions: ${uiState.value.askedQuestions.size}, MaxQuestions: ${logicController.maxQuestions}")
             if (_possibleTreeList.size == 1) {
                 _uiState.value = _uiState.value.copy(
                     treeFound = true
@@ -78,14 +76,11 @@ class QuestionViewModel (
      * Verarbeitet "überspringen"
      */
     fun handleSkip() {
-        setAskedQuestions()
-        println("AAsked Questions: ${uiState.value.askedQuestions.size}, _aAskedQuestions.Size: ${_askedQuestions.size}, MaxQuestions: ${logicController.maxQuestions}")
         viewModelScope.launch {
            if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true,
                 )
-                println(uiState.value.allQuestionsAsked)
             } else {
                 logicController.findNextQuestion()
                 _uiState.value = _uiState.value.copy(
@@ -114,7 +109,6 @@ class QuestionViewModel (
                 nextQuestion = _nextQuestion!!.question,
                 askedQuestions = _askedQuestions
                 )
-            setAskedQuestions()
         }
     }
 

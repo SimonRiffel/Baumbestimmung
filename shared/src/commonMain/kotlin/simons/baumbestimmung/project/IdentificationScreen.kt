@@ -3,6 +3,7 @@ package simons.baumbestimmung.project
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -17,7 +18,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -174,29 +177,46 @@ fun IdentificationScreen(
             }
         }
         else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
-            println("asd")
-
-            Card (
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 50.dp),
-                elevation = CardDefaults.cardElevation(2.dp)
-            ) {
-                Column(modifier = Modifier.padding(8.dp)) {
-                    Text(
-                        text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
+            Column {
+                Text(
+                    text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
                     )
-                    for (tree in questionUiState.possibleTreeList) {
-                        Text(text = "Lateinischer Name: ${tree.latinName}")
-                        Text(text = "Deutscher Name: ${tree.name}")
+                LazyColumn (
+                    modifier = Modifier
+                        .fillMaxHeight(0.8f)
+                        .fillMaxWidth()
+                        .background(Color.White)
+                ) {
+                    items(questionUiState.possibleTreeList) { tree ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 2.dp),
+                            border = BorderStroke(1.dp, color = Color.Black),
+                            elevation = CardDefaults.cardElevation(2.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(8.dp)) {
+                                Text(text = "Lateinischer Name: ${tree.latinName}")
+                                Text(text = "Deutscher Name: ${tree.name}")
+                            }
+                        }
                     }
                 }
             }
         }
-        Row {
-            IdentificationToMainNavigationButton(navController)
-            RestartButton(questionViewModel)
-        }
+
+
+                Row (
+                modifier = Modifier
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    IdentificationToMainNavigationButton(navController)
+                    RestartButton(questionViewModel)
+                }
+
+
     }
 }
 
@@ -207,6 +227,8 @@ fun IdentificationToMainNavigationButton(
         navController: NavController
     ) {
         Button(
+            modifier = Modifier
+                .width(130.dp),
             border = BorderStroke(2.dp, color = Color.Black),
             onClick =  {navController.navigate("main")}
         ) {
@@ -218,7 +240,7 @@ fun IdentificationToMainNavigationButton(
 fun RestartButton (questionViewModel: QuestionViewModel) {
     Button(
         modifier = Modifier
-            .fillMaxWidth(),
+            .width(130.dp),
         border = BorderStroke(2.dp, color = Color.Black),
         onClick = {
             questionViewModel.onClickRestart()
