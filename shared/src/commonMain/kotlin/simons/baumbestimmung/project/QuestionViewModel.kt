@@ -77,7 +77,7 @@ class QuestionViewModel (
      */
     fun handleSkip() {
         viewModelScope.launch {
-           if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
+            if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true,
                 )
@@ -108,7 +108,7 @@ class QuestionViewModel (
                 possibleTreeList = _possibleTreeList,
                 nextQuestion = _nextQuestion!!.question,
                 askedQuestions = _askedQuestions
-                )
+            )
         }
     }
 

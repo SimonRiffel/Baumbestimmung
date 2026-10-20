@@ -5,7 +5,7 @@ data class QuestionUiState (
     val possibleTreeList: List<Tree> = emptyList(),
     val treeListDBTest: List<TreeChars> = emptyList(),
     val dbTest: Boolean = false,
-    val nextQuestion: String = "",
+    val nextQuestion: String = "Platzhalterfrage",
     val askedQuestions: List<Characteristic> = emptyList(),
     val treeFound: Boolean = false,
     val allQuestionsAsked: Boolean = false
