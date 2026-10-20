@@ -25,11 +25,18 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.computeHorizontalBounds
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import baumbestimmung.shared.generated.resources.Res
+import baumbestimmung.shared.generated.resources.shantellsans_regular
+import org.jetbrains.compose.resources.Font
 
 @Composable
 fun IdentificationScreen(
@@ -57,16 +64,42 @@ fun IdentificationScreenContent(
     onSkipButton: () -> Unit,
     onDatabaseTestButton: (Int, Boolean) -> Unit,
 ) {
+    val shantallSansRegularBold = FontFamily(
+        Font(Res.font.shantellsans_regular, FontWeight.Bold, FontStyle.Italic)
+    )
+    val shantallSansRegular = FontFamily(
+        Font(Res.font.shantellsans_regular, FontWeight.Normal, FontStyle.Italic)
+    )
+    val shantallSansRegularLight = FontFamily(
+        Font(Res.font.shantellsans_regular, FontWeight.Light, FontStyle.Italic)
+    )
+
+
     Scaffold (
         bottomBar = {
             Row(
                 modifier = Modifier
-                    .background(MaterialTheme.colorScheme.primaryContainer),
-                verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .padding(bottom = 40.dp)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
             ) {
                 IdentificationToMainNavigationButton(navController)
                 RestartButton(onRestart = onRestart)
+            }
+        },
+        topBar = {
+            Row (
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 20.dp),
+                horizontalArrangement = Arrangement.Center
+            ){
+                Text(
+                    text = "Baumidentifikation",
+                    fontFamily = shantallSansRegularBold,
+                    fontSize = MaterialTheme.typography.titleLarge.fontSize,
+                )
             }
         }
     )
@@ -76,7 +109,7 @@ fun IdentificationScreenContent(
                 .background(MaterialTheme.colorScheme.primaryContainer)
                 .safeContentPadding()
                 .fillMaxSize()
-                .padding(30.dp),
+                .padding(35.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (!questionUiState.treeFound && !questionUiState.allQuestionsAsked) {
@@ -88,6 +121,7 @@ fun IdentificationScreenContent(
                 ) {
                     Text(
                         text = questionUiState.nextQuestion.toString(),
+                        fontFamily = shantallSansRegular,
                         modifier = Modifier
                             .border(
                                 1.dp,
@@ -267,7 +301,7 @@ fun RestartButton (onRestart: () -> Unit) {
 @Preview
 fun IdentificationScreenPreview(){
     val previewUIState: QuestionUiState = QuestionUiState(
-        nextQuestion = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
+        nextQuestion = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. Lorem Iasdoigasökdfg asdkpfasdf asdfoas fas dfasoidf ",
         treeFound = false,
         allQuestionsAsked = false,
         possibleTreeList = listOf(
