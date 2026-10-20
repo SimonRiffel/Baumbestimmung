@@ -31,5 +31,10 @@ class DBController {
         return trees
     }
 
+    suspend fun getQuestionNumber (): Int {
+        val questionNumber: Int = dao.getTotalQuestionNumber()
+        return questionNumber
+    }
+
 }
 

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -46,30 +45,30 @@ fun IdentificationScreen(
             .padding(30.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-        Row(
-            modifier = Modifier
-                .padding(0.dp)
-                .fillMaxHeight(0.3f)) {
-            Text(
-                text = questionUiState.nextQuestion.toString(),
+        if (!questionUiState.treeFound && !questionUiState.allQuestionsAsked) {
+            Row(
                 modifier = Modifier
-                    .border(
-                        1.dp,
-                        color = Color.Blue
-                    )
-                    .fillMaxWidth(0.4f)
-                    .fillMaxHeight(1f)
-                    .background(Color.White))
-            Text(
-                modifier = Modifier
-                    .fillMaxWidth(0.5f)
-                    .background(Color.White)
-                    .border(1.dp, Color.Black)
-                    .fillMaxHeight(1f),
-                text = "Platzhalter für bild")
+                    .padding(0.dp)
+                    .fillMaxHeight(0.3f)
+                    .fillMaxWidth()) {
+                Text(
+                    text = questionUiState.nextQuestion.toString(),
+                     modifier = Modifier
+                        .border(
+                            1.dp,
+                            color = Color.Blue
+                        )
+                        .fillMaxWidth(0.6f)
+                        .fillMaxHeight(1f)
+                        .background(Color.White))
+                Text(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color.White)
+                        .border(1.dp, Color.Black)
+                        .fillMaxHeight(1f),
+                    text = "Platzhalter für bild")
             }
-
-        if (!questionUiState.treeFound) {
             Row(
                 modifier = Modifier
                     .padding(20.dp)
@@ -81,8 +80,6 @@ fun IdentificationScreen(
                         questionViewModel.handleAnswer(true)
                     })
                 { Text("ja") }
-
-
                 Button(
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = {
@@ -90,8 +87,6 @@ fun IdentificationScreen(
                     }
                 ) { Text("nein") }
             }
-
-
             Button(
                 border = BorderStroke(2.dp, color = Color.Black),
                 onClick = {
@@ -99,8 +94,6 @@ fun IdentificationScreen(
                 },
             )
             { Text("überspringen") }
-
-
             Button(
                 border = BorderStroke(2.dp, color = Color.Black),
                 onClick = {
@@ -108,9 +101,6 @@ fun IdentificationScreen(
                     val hasCharacteristic = true
                     questionViewModel.databaseCheck(characteristicId, hasCharacteristic)
                 }) { Text("Datenbanktest") }
-
-
-
             if (questionUiState.dbTest == true) {
                 LazyColumn(
                     modifier = Modifier
@@ -166,7 +156,8 @@ fun IdentificationScreen(
                     }
                 }
             }
-        } else if (questionUiState.treeFound) {
+        }
+        else if (questionUiState.treeFound) {
             Card (
                 modifier = Modifier
                     .fillMaxWidth()
@@ -179,33 +170,63 @@ fun IdentificationScreen(
                     )
                     Text(text = "Lateinischer Name: ${questionUiState.possibleTreeList[0].latinName}")
                     Text(text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}")
-                    Button(
-                        modifier = Modifier
-                            .fillMaxWidth(),
-                        border = BorderStroke(2.dp, color = Color.Black),
-                        onClick = {
-                            questionViewModel.onClickRestart()
-                        }) { Text("Neue Identifikation") }
                 }
             }
         }
-        IdentificationToMainNavigation(navController)
+        else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
+            println("asd")
+
+            Card (
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 50.dp),
+                elevation = CardDefaults.cardElevation(2.dp)
+            ) {
+                Column(modifier = Modifier.padding(8.dp)) {
+                    Text(
+                        text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
+                    )
+                    for (tree in questionUiState.possibleTreeList) {
+                        Text(text = "Lateinischer Name: ${tree.latinName}")
+                        Text(text = "Deutscher Name: ${tree.name}")
+                    }
+                }
+            }
+        }
+        Row {
+            IdentificationToMainNavigationButton(navController)
+            RestartButton(questionViewModel)
+        }
     }
 }
 
 
 
 @Composable
-fun IdentificationToMainNavigation(
+fun IdentificationToMainNavigationButton(
         navController: NavController
     ) {
         Button(
             border = BorderStroke(2.dp, color = Color.Black),
             onClick =  {navController.navigate("main")}
         ) {
-            Text("zurück zum Hauptmenü")
+            Text("Hauptmenü")
         }
     }
+
+@Composable
+fun RestartButton (questionViewModel: QuestionViewModel) {
+    Button(
+        modifier = Modifier
+            .fillMaxWidth(),
+        border = BorderStroke(2.dp, color = Color.Black),
+        onClick = {
+            questionViewModel.onClickRestart()
+        }) { Text("Neustart") }
+}
+
+
+
 
 
 @Composable

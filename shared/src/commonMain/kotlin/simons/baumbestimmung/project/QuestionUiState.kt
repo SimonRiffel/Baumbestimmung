@@ -7,6 +7,7 @@ data class QuestionUiState (
     val dbTest: Boolean = false,
     val nextQuestion: String = "",
     val askedQuestions: List<Characteristic> = emptyList(),
-    val treeFound: Boolean = false
+    val treeFound: Boolean = false,
+    val allQuestionsAsked: Boolean = false
     )
 

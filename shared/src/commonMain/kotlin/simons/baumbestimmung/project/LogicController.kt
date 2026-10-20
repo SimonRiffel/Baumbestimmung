@@ -6,11 +6,26 @@ import kotlin.math.absoluteValue
 class LogicController {
 
     val dbController = DBController()
-
     var askedQuestionList = mutableListOf<Characteristic>()
     var possibleTreeCharList = mutableListOf<TreeChars>()
     var treeListForUI = mutableListOf<Tree> ()
     var actualQuestion : Characteristic? = null
+
+    var maxQuestions: Int = 0
+
+
+
+    suspend fun onRestart () {
+        askedQuestionList.clear()
+        possibleTreeCharList.clear()
+        treeListForUI.clear()
+        actualQuestion = null
+        maxQuestions = getQuestionCount()
+
+        loadAllTreeCharacters()
+        findNextQuestion()
+    }
+
 
     /**
      * Funktion um alle TreeChars zu laden für "Start"
@@ -22,6 +37,7 @@ class LogicController {
         treeListForUI = allTree.toMutableList()
         return allTree
     }
+
 
     /**
      * Funktion um die nächste frage zu finden
@@ -43,7 +59,6 @@ class LogicController {
             if (characteristicId in previousQuestionIds) {
                 continue
             }
-
             var score = setScore(entries)
             //println("Score $characteristicId: $score")
             //println(treeListForUI.size)
@@ -56,7 +71,6 @@ class LogicController {
             }
             questionScoreList[characteristicId] = score
         }
-
         val bestScore = questionScoreList.minByOrNull { it.value }
         val nextId = bestScore!!.key
         val nextQuestion = dbController.getCharacteristicById(nextId)
@@ -64,7 +78,6 @@ class LogicController {
         actualQuestion = nextQuestion
         return nextQuestion
     }
-
 
 
     fun setScore (CharToScore: List<TreeChars>) : Int {
@@ -85,25 +98,21 @@ class LogicController {
         val questionId = actualQuestion!!.characteristicId
         val treesWithChosenChar = dbController.getTreeCharsByCharacteristic(questionId, userAnswer)
 
-        val validTreeIds = treesWithChosenChar.map {it.treeId}.toSet()
+        val validTreeIds = treesWithChosenChar.map { it.treeId }.toSet()
 
-        possibleTreeCharList = possibleTreeCharList.filter { it.treeId in validTreeIds }.toMutableList()
+        possibleTreeCharList =
+            possibleTreeCharList.filter { it.treeId in validTreeIds }.toMutableList()
         treeListForUI = treeListForUI.filter { it.treeId in validTreeIds }.toMutableList()
 
-        if (treeListForUI.size !=1) {
+        if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions) {
             findNextQuestion()
         }
         return treeListForUI
     }
 
-    suspend fun onRestart () {
-        askedQuestionList.clear()
-        possibleTreeCharList.clear()
-        treeListForUI.clear()
-        actualQuestion = null
-
-        loadAllTreeCharacters()
-        findNextQuestion()
+    suspend fun getQuestionCount (): Int {
+        maxQuestions = dbController.getQuestionNumber()
+        return maxQuestions
     }
 
 }

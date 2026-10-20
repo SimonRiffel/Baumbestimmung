@@ -38,8 +38,9 @@ class QuestionViewModel (
      * Methode um die gefragten Fragen in UI-State zu Speichern (Kommt noch)
      */
     fun setAskedQuestions() {
+        _askedQuestions = logicController.askedQuestionList
         _uiState.value = _uiState.value.copy(
-            askedQuestions = logicController.askedQuestionList
+            askedQuestions = _askedQuestions
         )
         println("Asked Questions: ${uiState.value.askedQuestions.size}")
     }
@@ -58,12 +59,17 @@ class QuestionViewModel (
                 possibleTreeList = _possibleTreeList,
                 nextQuestion = _nextQuestion!!.question
             )
+            setAskedQuestions()
+            println("Asked Questions: ${uiState.value.askedQuestions.size}, MaxQuestions: ${logicController.maxQuestions}")
             if (_possibleTreeList.size == 1) {
                 _uiState.value = _uiState.value.copy(
                     treeFound = true
                 )
+            } else if (logicController.askedQuestionList.size == logicController.maxQuestions) {
+                _uiState.value = _uiState.value.copy(
+                    allQuestionsAsked = true
+                )
             }
-            setAskedQuestions()
         }
     }
 
@@ -72,12 +78,21 @@ class QuestionViewModel (
      * Verarbeitet "überspringen"
      */
     fun handleSkip() {
+        setAskedQuestions()
+        println("AAsked Questions: ${uiState.value.askedQuestions.size}, _aAskedQuestions.Size: ${_askedQuestions.size}, MaxQuestions: ${logicController.maxQuestions}")
         viewModelScope.launch {
-            logicController.findNextQuestion()
-            _uiState.value = _uiState.value.copy(
-                nextQuestion = logicController.actualQuestion!!.question
-            )
-            setAskedQuestions()
+           if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
+                _uiState.value = _uiState.value.copy(
+                    allQuestionsAsked = true,
+                )
+                println(uiState.value.allQuestionsAsked)
+            } else {
+                logicController.findNextQuestion()
+                _uiState.value = _uiState.value.copy(
+                    nextQuestion = logicController.actualQuestion!!.question
+                )
+                setAskedQuestions()
+            }
         }
     }
 
@@ -94,6 +109,7 @@ class QuestionViewModel (
 
             _uiState.value = _uiState.value.copy(
                 treeFound = false,
+                allQuestionsAsked = false,
                 possibleTreeList = _possibleTreeList,
                 nextQuestion = _nextQuestion!!.question,
                 askedQuestions = _askedQuestions
