@@ -10,31 +10,23 @@ import kotlinx.coroutines.flow.StateFlow
 class QuestionViewModel (
     val logicController : LogicController = LogicController()
 ) : ViewModel() {
-
-
     private val _uiState = MutableStateFlow(QuestionUiState())
     val uiState: StateFlow<QuestionUiState> = _uiState.asStateFlow()
     var _dbTest = false
     var _possibleTreeList: List<Tree> = emptyList()
     var _askedQuestions: List<Characteristic> = emptyList()
-
     var _nextQuestion : Characteristic? = null
 
 
-
-
-
+    /**
+     * Initialisierung
+     */
     init {
-        /**
-         * Setzt die Werte auf "Alle mögliche werte", sodass direkt alle Bäume verfügbar sind.
-         */
         _dbTest = false
         _uiState.value = _uiState.value.copy(
             dbTest = _dbTest
         )
-
         viewModelScope.launch {
-
             onClickRestart()
             setAskedQuestions()
 
@@ -43,22 +35,7 @@ class QuestionViewModel (
 
 
     /**
-     * Methode um ANtwort in UI-State zu setzen
-     */
-    fun setAnswer(answer: Boolean) {
-        _uiState.value = _uiState.value.copy(
-            answer = answer
-        )
-        println("Gewählte Antwort im UIState:  ${uiState.value.answer}")
-        _dbTest = false
-        _uiState.value = _uiState.value.copy(
-            dbTest = _dbTest
-        )
-        println("DBTEST: ${uiState.value.dbTest}")
-    }
-
-    /**
-     * Methode um die Gefragte Fragen in UI-State zu setzen
+     * Methode um die gefragten Fragen in UI-State zu Speichern (Kommt noch)
      */
     fun setAskedQuestions() {
         _uiState.value = _uiState.value.copy(
@@ -67,17 +44,21 @@ class QuestionViewModel (
         println("Asked Questions: ${uiState.value.askedQuestions.size}")
     }
 
-    fun handleAnswer(userAnswer: Boolean) {
 
+    /**
+     * Methode um die Antwort auf die Frage zu verarbeiten
+     */
+    fun handleAnswer(userAnswer: Boolean) {
         viewModelScope.launch {
-            val _posibleTreeList= logicController.eliminateTreesByAnswer(userAnswer)
-            val _nextQuestion = logicController.actualQuestion
+            _possibleTreeList= logicController.eliminateTreesByAnswer(userAnswer)
+            _nextQuestion = logicController.actualQuestion
 
             _uiState.value = _uiState.value.copy(
-                possibleTreeList = _posibleTreeList,
+                dbTest = false,
+                possibleTreeList = _possibleTreeList,
                 nextQuestion = _nextQuestion!!.question
             )
-            if (_posibleTreeList.size == 1) {
+            if (_possibleTreeList.size == 1) {
                 _uiState.value = _uiState.value.copy(
                     treeFound = true
                 )
@@ -86,20 +67,27 @@ class QuestionViewModel (
         }
     }
 
+
+    /**
+     * Verarbeitet "überspringen"
+     */
     fun handleSkip() {
         viewModelScope.launch {
             logicController.findNextQuestion()
             _uiState.value = _uiState.value.copy(
                 nextQuestion = logicController.actualQuestion!!.question
             )
+            setAskedQuestions()
         }
     }
 
+
+    /**
+     * Verarbeiten von Restart oder Start
+     */
     fun onClickRestart() {
         viewModelScope.launch {
-
             logicController.onRestart()
-
             _askedQuestions = emptyList<Characteristic>()
             _possibleTreeList = logicController.treeListForUI
             _nextQuestion = logicController.actualQuestion
@@ -113,7 +101,6 @@ class QuestionViewModel (
             setAskedQuestions()
         }
     }
-
 
 
     /**

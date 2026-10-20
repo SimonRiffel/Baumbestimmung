@@ -78,7 +78,6 @@ fun IdentificationScreen(
                     modifier = Modifier,
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = {
-                        questionViewModel.setAnswer(true)
                         questionViewModel.handleAnswer(true)
                     })
                 { Text("ja") }
@@ -87,7 +86,6 @@ fun IdentificationScreen(
                 Button(
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = {
-                        questionViewModel.setAnswer(false)
                         questionViewModel.handleAnswer(false)
                     }
                 ) { Text("nein") }

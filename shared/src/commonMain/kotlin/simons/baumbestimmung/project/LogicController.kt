@@ -45,8 +45,8 @@ class LogicController {
             }
 
             var score = setScore(entries)
-            println("Score $characteristicId: $score")
-            println(treeListForUI.size)
+            //println("Score $characteristicId: $score")
+            //println(treeListForUI.size)
             //wenn Score so groß wie die möglichen Bäume sind alle gleich => muss nicht gefragt werden
             if (score == treeListForUI.size) {
                 val allTheSame =
