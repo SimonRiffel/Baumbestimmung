@@ -148,24 +148,24 @@ fun IdentificationScreenContent(
                         modifier = Modifier,
                         border = BorderStroke(2.dp, color = Color.Black),
                         onClick = {onAnswerButton(true)})
-                    { Text("ja") }
+                    { Text(text = "ja", fontFamily = shantallSansRegularBold,) }
                     Button(
                         border = BorderStroke(2.dp, color = Color.Black),
                         onClick = {onAnswerButton(false)}
-                    ) { Text("nein") }
+                    ) { Text(text = "nein", fontFamily = shantallSansRegularBold,) }
                 }
                 Button(
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = onSkipButton,
                 )
-                { Text("überspringen") }
+                { Text(text = "überspringen", fontFamily = shantallSansRegularBold,) }
                 Button(
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = {
                         val characteristicId = 1
                         val hasCharacteristic = true
                         onDatabaseTestButton(characteristicId, hasCharacteristic)
-                    }) { Text("Datenbanktest") }
+                    }) { Text(text = "Datenbanktest", fontFamily = shantallSansRegularBold,) }
                 if (questionUiState.dbTest == true) {
                     LazyColumn(
                         modifier = Modifier
@@ -183,12 +183,8 @@ fun IdentificationScreenContent(
                                 elevation = CardDefaults.cardElevation(2.dp)
                             ) {
                                 Column(modifier = Modifier.padding(8.dp)) {
-                                    Text(
-                                        text = "ID: ${tree.treeId}",
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                    Text(text = "Eigenschaft 1: ${tree.characteristicId}")
-                                    Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}")
+                                    Text(text = "Eigenschaft 1: ${tree.characteristicId}", fontFamily = shantallSansRegular,)
+                                    Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}", fontFamily = shantallSansRegular,)
                                 }
                             }
                         }
@@ -210,12 +206,8 @@ fun IdentificationScreenContent(
                                 elevation = CardDefaults.cardElevation(2.dp)
                             ) {
                                 Column(modifier = Modifier.padding(8.dp)) {
-                                    Text(
-                                        text = "ID: ${tree.treeId}",
-                                        style = MaterialTheme.typography.labelMedium
-                                    )
-                                    Text(text = "Name: ${tree.name}")
-                                    Text(text = "Lateinischer Name: ${tree.latinName}")
+                                    Text(text = "Name: ${tree.name}", fontFamily = shantallSansRegular,)
+                                    Text(text = "Lateinischer Name: ${tree.latinName}", fontFamily = shantallSansRegular,)
                                 }
                             }
                         }
@@ -231,15 +223,17 @@ fun IdentificationScreenContent(
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(
                             text = "Herzlichen Glückwunsch, der Baum wurde gefunden!",
+                            fontFamily = shantallSansRegular,
                         )
-                        Text(text = "Lateinischer Name: ${questionUiState.possibleTreeList[0].latinName}")
-                        Text(text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}")
+                        Text(text = "Lateinischer Name: ${questionUiState.possibleTreeList[0].latinName}",fontFamily = shantallSansRegular,)
+                        Text(text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}", fontFamily = shantallSansRegular,)
                     }
                 }
             } else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
                 Column {
                     Text(
                         text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
+                        fontFamily = shantallSansRegular,
                     )
                     LazyColumn(
                         modifier = Modifier
@@ -256,8 +250,8 @@ fun IdentificationScreenContent(
                                 elevation = CardDefaults.cardElevation(2.dp)
                             ) {
                                 Column(modifier = Modifier.padding(8.dp)) {
-                                    Text(text = "Lateinischer Name: ${tree.latinName}")
-                                    Text(text = "Deutscher Name: ${tree.name}")
+                                    Text(text = "Lateinischer Name: ${tree.latinName}", fontFamily = shantallSansRegular,)
+                                    Text(text = "Deutscher Name: ${tree.name}", fontFamily = shantallSansRegular,)
                                 }
                             }
                         }
@@ -273,24 +267,30 @@ fun IdentificationScreenContent(
 fun IdentificationToMainNavigationButton(
     navController: NavController
 ) {
+    val shantallSansRegularBold = FontFamily(
+        Font(Res.font.shantellsans_regular, FontWeight.Bold, FontStyle.Italic)
+    )
     Button(
         modifier = Modifier
-            .width(130.dp),
+            .width(135.dp),
         border = BorderStroke(2.dp, color = Color.Black),
         onClick =  {navController.navigate("main")}
     ) {
-        Text("Hauptmenü")
+        Text(text = "Hauptmenü", fontFamily = shantallSansRegularBold,)
     }
 }
 
 @Composable
 fun RestartButton (onRestart: () -> Unit) {
+    val shantallSansRegularBold = FontFamily(
+        Font(Res.font.shantellsans_regular, FontWeight.Bold, FontStyle.Italic)
+    )
     Button(
         modifier = Modifier
-            .width(130.dp),
+            .width(135.dp),
         border = BorderStroke(2.dp, color = Color.Black),
         onClick = onRestart
-    ) { Text("Neustart") }
+    ) { Text(text = "Neustart", fontFamily = shantallSansRegularBold,) }
 }
 
 
@@ -304,6 +304,7 @@ fun IdentificationScreenPreview(){
         nextQuestion = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. Lorem Iasdoigasökdfg asdkpfasdf asdfoas fas dfasoidf ",
         treeFound = false,
         allQuestionsAsked = false,
+        dbTest = false,
         possibleTreeList = listOf(
             Tree(1, "Birke", "Populus", "asasdf"),
             Tree(2, "Birke", "Populus", "asdfsdf"),

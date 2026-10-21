@@ -10,9 +10,9 @@ class LogicController {
     var possibleTreeCharList = mutableListOf<TreeChars>()
     var treeListForUI = mutableListOf<Tree> ()
     var actualQuestion : Characteristic? = null
-
     var maxQuestions: Int = 0
 
+    var previousSteps
 
 
     suspend fun onRestart () {
@@ -72,7 +72,6 @@ class LogicController {
         val bestScore = questionScoreList.minByOrNull { it.value }
         val nextId = bestScore!!.key
         val nextQuestion = dbController.getCharacteristicById(nextId)
-        askedQuestionList.add(nextQuestion)
         actualQuestion = nextQuestion
         return nextQuestion
     }
@@ -100,6 +99,8 @@ class LogicController {
         possibleTreeCharList =
             possibleTreeCharList.filter { it.treeId in validTreeIds }.toMutableList()
         treeListForUI = treeListForUI.filter { it.treeId in validTreeIds }.toMutableList()
+
+        askedQuestionList.add(actualQuestion!!)
 
         if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions) {
             findNextQuestion()
