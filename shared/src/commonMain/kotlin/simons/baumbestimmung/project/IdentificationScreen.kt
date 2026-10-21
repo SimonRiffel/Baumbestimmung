@@ -243,12 +243,20 @@ fun IdentificationScreenContent(
                         Text(text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}", fontFamily = shantallSansRegular,)
                     }
                 }
+                Button(
+                    border = BorderStroke(2.dp, color = Color.Black),
+                    onClick = onBackButton
+                ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
             } else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
                 Column {
                     Text(
                         text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
                         fontFamily = shantallSansRegular,
                     )
+                    Button(
+                        border = BorderStroke(2.dp, color = Color.Black),
+                        onClick = onBackButton
+                    ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxHeight(0.8f)

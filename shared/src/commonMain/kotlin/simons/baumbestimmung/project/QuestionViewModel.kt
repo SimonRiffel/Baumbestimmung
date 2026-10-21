@@ -32,7 +32,6 @@ class QuestionViewModel (
         }
     }
 
-
     /**
      * Methode um die gefragten Fragen in UI-State zu Speichern (Kommt noch)
      */
@@ -42,13 +41,14 @@ class QuestionViewModel (
             askedQuestions = _askedQuestions
         )
         println("Asked Questions: ${uiState.value.askedQuestions.size}")
+        println("Asked Questions: ${logicController.askedQuestionList.size}")
     }
-
 
     /**
      * Methode um die Antwort auf die Frage zu verarbeiten
      */
     fun handleAnswer(userAnswer: Boolean) {
+        println("Klick: Answer: $userAnswer")
         viewModelScope.launch {
             _possibleTreeList= logicController.eliminateTreesByAnswer(userAnswer)
             _nextQuestion = logicController.actualQuestion
@@ -72,11 +72,11 @@ class QuestionViewModel (
         }
     }
 
-
     /**
      * Verarbeitet "überspringen"
      */
     fun handleSkip() {
+        println("Klick: Skip")
         viewModelScope.launch {
             logicController.onSkip()
             if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
@@ -114,19 +114,27 @@ class QuestionViewModel (
         }
     }
 
+    /**
+     * verarbeitet zurück
+     */
     fun onBack() {
+        println("Klick: Back")
         viewModelScope.launch {
             logicController.onBack()
             _uiState.value = _uiState.value.copy(
                 possibleTreeList = logicController.treeListForUI,
                 askedQuestions = logicController.askedQuestionList,
                 nextQuestion = logicController.actualQuestion!!.question,
+                allQuestionsAsked = false,
+                treeFound = false
             )
-            if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
+            setAskedQuestions()
+            if (uiState.value.askedQuestions.size == 0) {
                 _uiState.value = _uiState.value.copy(
                     backPossible = false
                 )
             }
+
         }
     }
 
