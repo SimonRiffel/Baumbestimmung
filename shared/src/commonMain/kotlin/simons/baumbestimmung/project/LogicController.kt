@@ -1,6 +1,5 @@
 package simons.baumbestimmung.project
 
-import kotlinx.coroutines.coroutineScope
 import kotlin.math.absoluteValue
 
 class LogicController {
@@ -12,7 +11,10 @@ class LogicController {
     var actualQuestion : Characteristic? = null
     var maxQuestions: Int = 0
 
-    var previousSteps
+    var allTreesForUI = mutableListOf<Tree>()
+
+    var historyTreeChars = mutableListOf<HistoryStepTreeChars>()
+    var historyTrees = mutableListOf<HistoryStepTree>()
 
 
     suspend fun onRestart () {
@@ -33,6 +35,7 @@ class LogicController {
     suspend fun loadAllTreeCharacters (): List<Tree>  {
         val allTreeChars = dbController.getAllTreeCharacteristics()
         val allTree = dbController.getAllTrees()
+        allTreesForUI = allTree.toMutableList()
         possibleTreeCharList = allTreeChars.toMutableList()
         treeListForUI = allTree.toMutableList()
         return allTree
@@ -96,10 +99,24 @@ class LogicController {
 
         val validTreeIds = treesWithChosenChar.map { it.treeId }.toSet()
 
-        possibleTreeCharList =
+        val (remainingTreeChars, eliminatedTreeChars) = possibleTreeCharList.partition { it.treeId in validTreeIds }
+        val (remainingTreesForUI, eliminatedTreesForUi) = treeListForUI.partition { it.treeId in validTreeIds }
+
+        if (eliminatedTreeChars.isNotEmpty()){
+            historyTreeChars.add(HistoryStepTreeChars(actualQuestion!!, eliminatedTreeChars, false))
+        }
+
+        if (eliminatedTreesForUi.isNotEmpty()) {
+            historyTrees.add(HistoryStepTree(actualQuestion!!, eliminatedTreesForUi, false))
+        }
+
+        possibleTreeCharList = remainingTreeChars.toMutableList()
+        treeListForUI = remainingTreesForUI.toMutableList()
+
+        /*possibleTreeCharList =
             possibleTreeCharList.filter { it.treeId in validTreeIds }.toMutableList()
         treeListForUI = treeListForUI.filter { it.treeId in validTreeIds }.toMutableList()
-
+        */
         askedQuestionList.add(actualQuestion!!)
 
         if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions) {
@@ -108,9 +125,46 @@ class LogicController {
         return treeListForUI
     }
 
+    suspend fun onBack () {
+        val previousStepTreeChars = historyTreeChars.last()
+        val previousStepTree = historyTrees.last()
+        if (historyTreeChars.isNotEmpty()) {
+            val previousQuestion = previousStepTreeChars.question
+            val previousTreeChars = previousStepTreeChars.eliminatedTrees
+            actualQuestion = previousQuestion
+            askedQuestionList.remove(previousQuestion)
+            possibleTreeCharList.addAll(previousTreeChars)
+            treeListForUI.addAll(previousStepTree.eliminatedTrees)
+            historyTreeChars.removeLast()
+            historyTrees.removeLast()
+        }
+    }
+
+    suspend fun onSkip () {
+        askedQuestionList.add(actualQuestion!!)
+        historyTreeChars.add(HistoryStepTreeChars(actualQuestion!!, emptyList(), true))
+        historyTrees.add(HistoryStepTree(actualQuestion!!, emptyList(), true))
+        if (askedQuestionList.size != maxQuestions) {
+            findNextQuestion()
+        }
+    }
+
+
     suspend fun getQuestionCount (): Int {
         maxQuestions = dbController.getQuestionNumber()
         return maxQuestions
     }
 
 }
+
+data class HistoryStepTreeChars(
+    val question: Characteristic,
+    val eliminatedTrees: List<TreeChars>,
+    val skiped: Boolean
+)
+
+data class HistoryStepTree(
+    val question: Characteristic,
+    val eliminatedTrees: List<Tree>,
+    val skiped: Boolean
+)

@@ -8,6 +8,7 @@ data class QuestionUiState (
     val nextQuestion: String = "Platzhalterfrage",
     val askedQuestions: List<Characteristic> = emptyList(),
     val treeFound: Boolean = false,
-    val allQuestionsAsked: Boolean = false
+    val allQuestionsAsked: Boolean = false,
+    val backPossible: Boolean = false
     )
 

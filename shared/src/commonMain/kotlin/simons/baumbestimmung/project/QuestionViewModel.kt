@@ -56,7 +56,8 @@ class QuestionViewModel (
             _uiState.value = _uiState.value.copy(
                 dbTest = false,
                 possibleTreeList = _possibleTreeList,
-                nextQuestion = _nextQuestion!!.question
+                nextQuestion = _nextQuestion!!.question,
+                backPossible = true
             )
             setAskedQuestions()
             if (_possibleTreeList.size == 1) {
@@ -77,20 +78,20 @@ class QuestionViewModel (
      */
     fun handleSkip() {
         viewModelScope.launch {
+            logicController.onSkip()
             if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true,
                 )
             } else {
-                logicController.findNextQuestion()
                 _uiState.value = _uiState.value.copy(
-                    nextQuestion = logicController.actualQuestion!!.question
+                    nextQuestion = logicController.actualQuestion!!.question,
+                    backPossible = true
                 )
                 setAskedQuestions()
             }
         }
     }
-
 
     /**
      * Verarbeiten von Restart oder Start
@@ -105,10 +106,27 @@ class QuestionViewModel (
             _uiState.value = _uiState.value.copy(
                 treeFound = false,
                 allQuestionsAsked = false,
+                backPossible = false,
                 possibleTreeList = _possibleTreeList,
                 nextQuestion = _nextQuestion!!.question,
                 askedQuestions = _askedQuestions
             )
+        }
+    }
+
+    fun onBack() {
+        viewModelScope.launch {
+            logicController.onBack()
+            _uiState.value = _uiState.value.copy(
+                possibleTreeList = logicController.treeListForUI,
+                askedQuestions = logicController.askedQuestionList,
+                nextQuestion = logicController.actualQuestion!!.question,
+            )
+            if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
+                _uiState.value = _uiState.value.copy(
+                    backPossible = false
+                )
+            }
         }
     }
 

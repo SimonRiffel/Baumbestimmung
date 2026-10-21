@@ -51,7 +51,8 @@ fun IdentificationScreen(
         onRestart = { questionViewModel.onClickRestart() },
         onAnswerButton = { questionViewModel.handleAnswer(it) },
         onSkipButton = { questionViewModel.handleSkip() },
-        onDatabaseTestButton = {charId, hasChar -> questionViewModel.databaseCheck(charId, hasChar) }
+        onDatabaseTestButton = {charId, hasChar -> questionViewModel.databaseCheck(charId, hasChar) },
+        onBackButton = {questionViewModel.onBack()}
     )
 }
 
@@ -63,6 +64,7 @@ fun IdentificationScreenContent(
     onAnswerButton: (Boolean) -> Unit,
     onSkipButton: () -> Unit,
     onDatabaseTestButton: (Int, Boolean) -> Unit,
+    onBackButton: () -> Unit,
 ) {
     val shantallSansRegularBold = FontFamily(
         Font(Res.font.shantellsans_regular, FontWeight.Bold, FontStyle.Italic)
@@ -103,13 +105,13 @@ fun IdentificationScreenContent(
             }
         }
     )
-    {
+    { innerPadding ->
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
+                .padding(innerPadding)
                 .fillMaxSize()
-                .padding(35.dp),
+                .padding(horizontal = 35.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (!questionUiState.treeFound && !questionUiState.allQuestionsAsked) {
@@ -142,7 +144,7 @@ fun IdentificationScreenContent(
                 }
                 Row(
                     modifier = Modifier
-                        .padding(20.dp)
+                        .padding(10.dp)
                 ) {
                     Button(
                         modifier = Modifier,
@@ -154,11 +156,23 @@ fun IdentificationScreenContent(
                         onClick = {onAnswerButton(false)}
                     ) { Text(text = "nein", fontFamily = shantallSansRegularBold,) }
                 }
-                Button(
-                    border = BorderStroke(2.dp, color = Color.Black),
-                    onClick = onSkipButton,
-                )
-                { Text(text = "überspringen", fontFamily = shantallSansRegularBold,) }
+                Row (
+                    modifier = Modifier
+                        .padding(10.dp)
+                ) {
+                    Button(
+                        border = BorderStroke(2.dp, color = Color.Black),
+                        onClick = onSkipButton,
+                    )
+                    { Text(text = "überspringen", fontFamily = shantallSansRegularBold,) }
+                    Button(
+                        border = BorderStroke(2.dp, color = Color.Black),
+                        onClick = onBackButton,
+                        enabled = questionUiState.backPossible
+                    )
+                    { Text(text = "zurück", fontFamily = shantallSansRegularBold,) }
+                }
+
                 Button(
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = {
@@ -170,7 +184,7 @@ fun IdentificationScreenContent(
                     LazyColumn(
                         modifier = Modifier
                             .height(200.dp)
-                            .width(200.dp)
+                            .fillMaxWidth()
                             .background(Color.White)
                     ) {
                         items(
@@ -193,7 +207,7 @@ fun IdentificationScreenContent(
                     LazyColumn(
                         modifier = Modifier
                             .height(200.dp)
-                            .width(200.dp)
+                            .fillMaxWidth()
                             .background(Color.White)
                     ) {
                         items(
@@ -317,7 +331,8 @@ fun IdentificationScreenPreview(){
         onRestart = {  },
         onAnswerButton = { _ -> },
         onSkipButton = { },
-        onDatabaseTestButton = {_, _ -> },)
+        onDatabaseTestButton = {_, _ -> },
+        onBackButton = { },)
 }
 
 
