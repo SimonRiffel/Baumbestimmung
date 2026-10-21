@@ -47,7 +47,7 @@ class LogicController {
      */
     private suspend fun findNextQuestion (): Characteristic {
         val previousQuestionIds =  mutableListOf<Int>()
-        var questionScoreList = mutableMapOf<Int, Int>()
+        val questionScoreList = mutableMapOf<Int, Int>()
         val groupedCharcteristitcs = possibleTreeCharList.groupBy { it.characteristicId }
 
         for(askedQuestion in askedQuestionList) {
@@ -58,7 +58,7 @@ class LogicController {
             if (characteristicId in previousQuestionIds) {
                 continue
             }
-            var score = setScore(entries)
+            val score = setScore(entries)
             if (score == treeListForUI.size) {
                 val allTheSame =
                     dbController.getCharacteristicById(characteristicId)

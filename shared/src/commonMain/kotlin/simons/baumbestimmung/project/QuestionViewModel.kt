@@ -141,7 +141,7 @@ class QuestionViewModel (
 
             val result: List<TreeChars> =
                 dao.getTreesWithIdAndCharacteristic(characteristicId, hasCharacteristic)
-            var treeList = result.toMutableList()
+            val treeList = result.toMutableList()
             _uiState.value = _uiState.value.copy(
                 treeListDBTest = treeList
             )
