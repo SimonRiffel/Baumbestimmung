@@ -53,7 +53,7 @@ class QuestionViewModel (
                 _uiState.value = _uiState.value.copy(
                     treeFound = true
                 )
-            } else if (logicController.askedQuestionList.size == logicController.maxQuestions) {
+            } else if (uiState.value.askedQuestions.size == logicController.maxQuestions+1) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true
                 )
@@ -68,7 +68,7 @@ class QuestionViewModel (
         println("Klick: Skip")
         viewModelScope.launch {
             logicController.onSkip()
-            if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
+            if (uiState.value.askedQuestions.size == logicController.maxQuestions+1) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true,
                 )

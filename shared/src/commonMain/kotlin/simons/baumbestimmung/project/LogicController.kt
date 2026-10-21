@@ -80,9 +80,9 @@ class LogicController {
     private fun setScore (CharToScore: List<TreeChars>) : Int {
         var score = 0
         for (entry in CharToScore) {
-            if (entry.hasCharacteristic == true) {
+            if (entry.hasCharacteristic) {
                 score++
-            } else if (entry.hasCharacteristic == false) {
+            } else if (!entry.hasCharacteristic) {
                 score--
             }
         }
@@ -104,7 +104,7 @@ class LogicController {
 
         eliminatedChars = emptyList<Characteristic>().toMutableList()
 
-        if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions) {
+        if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions+1) {
             findNextQuestion()
         }
 
