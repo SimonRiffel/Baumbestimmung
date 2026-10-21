@@ -48,12 +48,11 @@ class LogicController {
     private suspend fun findNextQuestion (): Characteristic {
         val previousQuestionIds =  mutableListOf<Int>()
         var questionScoreList = mutableMapOf<Int, Int>()
+        val groupedCharcteristitcs = possibleTreeCharList.groupBy { it.characteristicId }
 
         for(askedQuestion in askedQuestionList) {
             previousQuestionIds.add(askedQuestion.characteristicId)
         }
-
-        val groupedCharcteristitcs = possibleTreeCharList.groupBy { it.characteristicId }
 
         for((characteristicId, entries) in groupedCharcteristitcs) {
             if (characteristicId in previousQuestionIds) {

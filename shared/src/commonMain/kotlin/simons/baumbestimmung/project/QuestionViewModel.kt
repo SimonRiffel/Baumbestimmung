@@ -12,19 +12,13 @@ class QuestionViewModel (
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(QuestionUiState())
     val uiState: StateFlow<QuestionUiState> = _uiState.asStateFlow()
-    var _dbTest = false
-    var _possibleTreeList: List<Tree> = emptyList()
-    var _askedQuestions: List<Characteristic> = emptyList()
-    var _nextQuestion : Characteristic? = null
-
 
     /**
      * Initialisierung
      */
     init {
-        _dbTest = false
         _uiState.value = _uiState.value.copy(
-            dbTest = _dbTest
+            dbTest = false
         )
         viewModelScope.launch {
             onClickRestart()
@@ -36,12 +30,9 @@ class QuestionViewModel (
      * Methode um die gefragten Fragen in UI-State zu Speichern (Kommt noch)
      */
     fun setAskedQuestions() {
-        _askedQuestions = logicController.askedQuestionList
         _uiState.value = _uiState.value.copy(
-            askedQuestions = _askedQuestions
+            askedQuestions = logicController.askedQuestionList
         )
-        println("Asked Questions: ${uiState.value.askedQuestions.size}")
-        println("Asked Questions: ${logicController.askedQuestionList.size}")
     }
 
     /**
@@ -50,17 +41,15 @@ class QuestionViewModel (
     fun handleAnswer(userAnswer: Boolean) {
         println("Klick: Answer: $userAnswer")
         viewModelScope.launch {
-            _possibleTreeList= logicController.eliminateTreesByAnswer(userAnswer)
-            _nextQuestion = logicController.actualQuestion
 
             _uiState.value = _uiState.value.copy(
                 dbTest = false,
-                possibleTreeList = _possibleTreeList,
-                nextQuestion = _nextQuestion!!.question,
+                possibleTreeList = logicController.eliminateTreesByAnswer(userAnswer),
+                nextQuestion = logicController.actualQuestion!!.question,
                 backPossible = true
             )
             setAskedQuestions()
-            if (_possibleTreeList.size == 1) {
+            if (uiState.value.possibleTreeList.size == 1) {
                 _uiState.value = _uiState.value.copy(
                     treeFound = true
                 )
@@ -99,17 +88,13 @@ class QuestionViewModel (
     fun onClickRestart() {
         viewModelScope.launch {
             logicController.onRestart()
-            _askedQuestions = emptyList<Characteristic>()
-            _possibleTreeList = logicController.treeListForUI
-            _nextQuestion = logicController.actualQuestion
-
             _uiState.value = _uiState.value.copy(
                 treeFound = false,
                 allQuestionsAsked = false,
                 backPossible = false,
-                possibleTreeList = _possibleTreeList,
-                nextQuestion = _nextQuestion!!.question,
-                askedQuestions = _askedQuestions
+                possibleTreeList = logicController.treeListForUI,
+                nextQuestion = logicController.actualQuestion!!.question,
+                askedQuestions = emptyList<Characteristic>()
             )
         }
     }
@@ -145,9 +130,8 @@ class QuestionViewModel (
     fun databaseCheck(
         characteristicId: Int, hasCharacteristic: Boolean
     ) {
-        _dbTest = true
         _uiState.value = _uiState.value.copy(
-            dbTest = _dbTest
+            dbTest = true
         )
         println("DBTEST: ${uiState.value.dbTest}")
 
