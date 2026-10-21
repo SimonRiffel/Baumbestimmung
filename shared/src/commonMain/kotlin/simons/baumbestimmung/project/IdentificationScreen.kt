@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -122,17 +124,18 @@ fun IdentificationScreenContent(
                         .fillMaxWidth()
                 ) {
                     Text(
-                        text = questionUiState.nextQuestion.toString(),
-                        fontFamily = shantallSansRegular,
-                        modifier = Modifier
-                            .border(
-                                1.dp,
-                                color = Color.Blue
-                            )
-                            .fillMaxWidth(0.6f)
-                            .fillMaxHeight(1f)
-                            .background(Color.White)
-                    )
+                            text = questionUiState.nextQuestion.toString(),
+                            fontFamily = shantallSansRegular,
+                            modifier = Modifier
+                                .border(
+                                    1.dp,
+                                    color = Color.Blue
+                                )
+                                .fillMaxWidth(0.6f)
+                                .fillMaxHeight(1f)
+                                .background(Color.White)
+                                .verticalScroll(rememberScrollState())
+                        )
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -180,7 +183,7 @@ fun IdentificationScreenContent(
                         val hasCharacteristic = true
                         onDatabaseTestButton(characteristicId, hasCharacteristic)
                     }) { Text(text = "Datenbanktest", fontFamily = shantallSansRegularBold,) }
-                if (questionUiState.dbTest == true) {
+                if (questionUiState.dbTest) {
                     LazyColumn(
                         modifier = Modifier
                             .height(200.dp)

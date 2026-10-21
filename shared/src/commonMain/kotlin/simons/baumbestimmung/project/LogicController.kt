@@ -128,7 +128,7 @@ class LogicController {
 
         eliminatedChars = emptyList<Characteristic>().toMutableList()
         askedQuestionList.add(actualQuestion!!)
-        if (askedQuestionList.size != maxQuestions) {
+        if (askedQuestionList.size != maxQuestions+1) {
             findNextQuestion()
         }
     }
@@ -145,13 +145,6 @@ class LogicController {
             historyTreeChars.removeLast()
             historyTrees.removeLast()
             actualQuestion = findNextQuestion()
-
-
-            println(askedQuestionList.size)
-            println(eliminatedChars.size)
-            for (question in eliminatedChars) {
-                println(question.question)
-            }
         }
     }
 
