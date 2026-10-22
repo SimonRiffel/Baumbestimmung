@@ -3,7 +3,6 @@ package simons.baumbestimmung.project
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,27 +11,23 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
-import androidx.compose.material3.ListItemDefaults.verticalAlignment
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import baumbestimmung.shared.generated.resources.Res
@@ -53,19 +48,15 @@ fun MainMenuScreen(
     )
 
     Box(modifier = Modifier
-        .fillMaxSize()) {
+        .fillMaxSize(),) {
         Box(
             modifier = Modifier
                 .background(Color.White)
                 .fillMaxSize(),
-            //horizontalAlignment = Alignment.CenterHorizontally,
-            //verticalArrangement = Arrangement.SpaceEvenly
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                //.fillMaxHeight(0.8f)
-                //.fillMaxWidth()
             ) {
                 Image(
                     painter = painterResource(Res.drawable.treeleft),
@@ -99,9 +90,9 @@ fun MainMenuScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth(),
-                contentScale = ContentScale.FillHeight
+                contentScale = ContentScale.FillHeight,
+                colorFilter = ColorFilter.tint(Color.White, BlendMode.Multiply),
             )
-
         }
 
         Column(
@@ -113,10 +104,10 @@ fun MainMenuScreen(
         ) {
             Text(
                 modifier = Modifier
-                    .padding(top = 100.dp),
+                    .padding(top = 200.dp),
                 text = "Baumidentifikation",
                 fontFamily = shantallSansRegularBold,
-                fontSize = MaterialTheme.typography.titleLarge.fontSize,
+                fontSize = 30.sp,
             )
                 Column(
                     modifier = Modifier,
