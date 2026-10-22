@@ -75,6 +75,7 @@ fun MainMenuScreen(
                         .fillMaxHeight(),
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.TopStart
+
                 )
                 Spacer(
                     modifier = Modifier
@@ -118,8 +119,7 @@ fun MainMenuScreen(
                 fontSize = MaterialTheme.typography.titleLarge.fontSize,
             )
                 Column(
-                    modifier = Modifier
-                        .padding(bottom = 50.dp),
+                    modifier = Modifier,
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(
                         16.dp,
