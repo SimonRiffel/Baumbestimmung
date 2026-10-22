@@ -77,9 +77,9 @@ class LogicController {
     }
 
 
-    private fun setScore (CharToScore: List<TreeChars>) : Int {
+    private fun setScore (charToScore: List<TreeChars>) : Int {
         var score = 0
-        for (entry in CharToScore) {
+        for (entry in charToScore) {
             if (entry.hasCharacteristic) {
                 score++
             } else if (!entry.hasCharacteristic) {
