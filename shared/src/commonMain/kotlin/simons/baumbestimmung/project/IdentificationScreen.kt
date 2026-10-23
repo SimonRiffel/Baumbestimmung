@@ -1,11 +1,14 @@
 package simons.baumbestimmung.project
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +28,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -35,8 +41,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import baumbestimmung.shared.generated.resources.Res
+import baumbestimmung.shared.generated.resources.bottomtrees
 import baumbestimmung.shared.generated.resources.shantellsans_regular
+import baumbestimmung.shared.generated.resources.treeleft
+import baumbestimmung.shared.generated.resources.treeright
 import org.jetbrains.compose.resources.Font
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun IdentificationScreen(
@@ -81,13 +91,19 @@ fun IdentificationScreenContent(
         bottomBar = {
             Row(
                 modifier = Modifier
-                    .background(MaterialTheme.colorScheme.primaryContainer)
                     .padding(bottom = 40.dp)
                     .fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
             ) {
                 IdentificationToMainNavigationButton(navController)
                 RestartButton(onRestart = onRestart)
+                Button(
+                    border = BorderStroke(2.dp, color = Color.Black),
+                    onClick = {
+                        val characteristicId = 1
+                        val hasCharacteristic = true
+                        onDatabaseTestButton(characteristicId, hasCharacteristic)
+                    }) { Text(text = "DB", fontFamily = shantallSansRegularBold,) }
             }
         },
         topBar = {
@@ -106,9 +122,57 @@ fun IdentificationScreenContent(
         }
     )
     { innerPadding ->
+
+        Box(
+            modifier = Modifier
+                .background(Color.White)
+                .fillMaxSize(),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+            ) {
+                Image(
+                    painter = painterResource(Res.drawable.treeleft),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.TopStart
+
+                )
+                Spacer(
+                    modifier = Modifier
+                        .width(60.dp)
+                        .fillMaxHeight()
+                        .background(Color.White)
+                )
+                Image(
+                    painter = painterResource(Res.drawable.treeright),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.TopEnd
+                )
+            }
+            Image(
+                painter = painterResource(Res.drawable.bottomtrees),
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth(),
+                contentScale = ContentScale.FillHeight,
+                alignment = Alignment.BottomCenter,
+                colorFilter = ColorFilter.tint(Color.White, BlendMode.Multiply),
+            )
+        }
+
+
         Column(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
                 .padding(innerPadding)
                 .fillMaxSize()
                 .padding(horizontal = 35.dp),
@@ -174,13 +238,6 @@ fun IdentificationScreenContent(
                     { Text(text = "zurück", fontFamily = shantallSansRegularBold,) }
                 }
 
-                Button(
-                    border = BorderStroke(2.dp, color = Color.Black),
-                    onClick = {
-                        val characteristicId = 1
-                        val hasCharacteristic = true
-                        onDatabaseTestButton(characteristicId, hasCharacteristic)
-                    }) { Text(text = "Datenbanktest", fontFamily = shantallSansRegularBold,) }
                 if (questionUiState.dbTest) {
                     LazyColumn(
                         modifier = Modifier

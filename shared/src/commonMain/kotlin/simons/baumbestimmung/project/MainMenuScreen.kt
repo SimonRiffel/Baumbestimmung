@@ -91,6 +91,7 @@ fun MainMenuScreen(
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth(),
                 contentScale = ContentScale.FillHeight,
+                alignment = Alignment.BottomCenter,
                 colorFilter = ColorFilter.tint(Color.White, BlendMode.Multiply),
             )
         }
