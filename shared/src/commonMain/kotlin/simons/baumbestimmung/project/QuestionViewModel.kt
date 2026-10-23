@@ -66,6 +66,8 @@ class QuestionViewModel (
      */
     fun handleSkip() {
         println("Klick: Skip")
+        println("AskedQuestions: ${uiState.value.askedQuestions.size}")
+        println("MaxQuestions: ${logicController.maxQuestions}")
         viewModelScope.launch {
             logicController.onSkip()
             if (uiState.value.askedQuestions.size == logicController.maxQuestions+1) {

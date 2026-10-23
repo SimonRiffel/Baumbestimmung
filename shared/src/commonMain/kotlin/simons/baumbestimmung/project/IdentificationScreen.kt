@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -94,7 +95,7 @@ fun IdentificationScreenContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 45.dp, bottom = 30.dp),
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.spacedBy(10.dp, alignment = Alignment.CenterHorizontally),
             ){
                 IdentificationToMainNavigationButton(navController)
                 RestartButton(onRestart = onRestart)
@@ -169,16 +170,14 @@ fun IdentificationScreenContent(
                     modifier = Modifier
                         .padding(horizontal = 35.dp)
                         .fillMaxWidth()
+                        .border(width = 2.dp, color = if(!questionUiState.showPossibleAnswers){ Color.Black} else Color.Transparent),
                 ) {
                     if (!questionUiState.showPossibleAnswers) {
                         Text(
                             text = questionUiState.nextQuestion,
                             fontFamily = shantallSansRegular,
                             modifier = Modifier
-                                .border(
-                                    1.dp,
-                                    color = Color.Blue
-                                )
+                                .border(1.dp, color = Color.Black)
                                 .fillMaxWidth(0.6f)
                                 .fillMaxHeight(0.5f)
                                 .background(Color.White)
@@ -197,8 +196,9 @@ fun IdentificationScreenContent(
                                 .fillMaxHeight(0.5f),
                             text = "Platzhalter für bild"
                         )
+
                     } else if (questionUiState.showPossibleAnswers) {
-                        if (questionUiState.dbTest) {
+                        if (questionUiState.dbTest && questionUiState.showPossibleAnswers) {
                             LazyColumn(
                                 modifier = Modifier
                                     .fillMaxHeight(0.5f)
@@ -226,7 +226,7 @@ fun IdentificationScreenContent(
                                 modifier = Modifier
                                     .fillMaxHeight(0.5f)
                                     .fillMaxWidth()
-                                    .background(Color.White)
+                                    .background(Color.Transparent)
                             ) {
                                 items(
                                     questionUiState.possibleTreeList
@@ -248,22 +248,43 @@ fun IdentificationScreenContent(
 
                     }
                 }
+                Button(
+                    modifier = Modifier
+                        //.width(250.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 35.dp),
+                    border = BorderStroke(2.dp, color = Color.Black),
+                    shape = RectangleShape,
+                    onClick = onShowPossibleAnswers,
+                )
+                { Text(text =
+                    if(!questionUiState.showPossibleAnswers){
+                        "Mögliche Bäume (${questionUiState.possibleTreeList.size})"}
+                    else {
+                        "Frage Anzeigen"
+                    },
+                    fontFamily = shantallSansRegularBold,) }
+
+                Spacer(modifier = Modifier
+                    .height(20.dp))
 
                 Row(
                     modifier = Modifier
                         .padding(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(30.dp)
+                    horizontalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
                     Button(
                         modifier = Modifier
                             .width(150.dp),
                         border = BorderStroke(2.dp, color = Color.Black),
+                        enabled = !questionUiState.showPossibleAnswers,
                         onClick = {onAnswerButton(true)})
                     { Text(text = "ja", fontFamily = shantallSansRegularBold,) }
                     Button(
                         modifier = Modifier
                             .width(150.dp),
                         border = BorderStroke(2.dp, color = Color.Black),
+                        enabled = !questionUiState.showPossibleAnswers,
                         onClick = {onAnswerButton(false)}
                     ) { Text(text = "nein", fontFamily = shantallSansRegularBold,) }
                 }
@@ -271,6 +292,7 @@ fun IdentificationScreenContent(
                     modifier = Modifier
                         .width(150.dp),
                     border = BorderStroke(2.dp, color = Color.Black),
+                    enabled = !questionUiState.showPossibleAnswers,
                     onClick = onSkipButton,
                 )
                 { Text(text = "weiß nicht", fontFamily = shantallSansRegularBold,) }
@@ -278,26 +300,15 @@ fun IdentificationScreenContent(
                 Spacer(modifier = Modifier
                     .height(30.dp))
 
-                    Button(
-                        modifier = Modifier
-                            .width(200.dp),
-                        border = BorderStroke(2.dp, color = Color.Black),
-                        onClick = onBackButton,
-                        enabled = questionUiState.backPossible
-                    )
-                    { Text(text = "Letzte Frage", fontFamily = shantallSansRegularBold,) }
+                Button(
+                    modifier = Modifier
+                        .width(150.dp),
+                    border = BorderStroke(2.dp, color = Color.Black),
+                    onClick = onBackButton,
+                    enabled = questionUiState.backPossible && !questionUiState.showPossibleAnswers,
+                )
+                { Text(text = "Letzte Frage", fontFamily = shantallSansRegularBold,) }
 
-                    Button(
-                        border = BorderStroke(2.dp, color = Color.Black),
-                        onClick = onShowPossibleAnswers,
-                    )
-                    { Text(text =
-                        if(!questionUiState.showPossibleAnswers){
-                        "Mögliche Bäume (${questionUiState.possibleTreeList.size})"}
-                        else {
-                            "Frage Anzeigen"
-                        },
-                        fontFamily = shantallSansRegularBold,) }
 
             } else if (questionUiState.treeFound) {
                 Card(
