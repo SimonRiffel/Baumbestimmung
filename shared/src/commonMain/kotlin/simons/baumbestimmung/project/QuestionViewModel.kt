@@ -40,6 +40,8 @@ class QuestionViewModel (
      */
     fun handleAnswer(userAnswer: Boolean) {
         println("Klick: Answer: $userAnswer")
+        println("UIKlick:AskedQuestions: ${uiState.value.askedQuestions.size}")
+        println("UIKlick: MaxQuestions: ${logicController.maxQuestions}")
         viewModelScope.launch {
 
             _uiState.value = _uiState.value.copy(
@@ -66,11 +68,11 @@ class QuestionViewModel (
      */
     fun handleSkip() {
         println("Klick: Skip")
-        println("AskedQuestions: ${uiState.value.askedQuestions.size}")
-        println("MaxQuestions: ${logicController.maxQuestions}")
+        println("UISkip:AskedQuestions: ${uiState.value.askedQuestions.size}")
+        println("UISkip: MaxQuestions: ${logicController.maxQuestions}")
         viewModelScope.launch {
             logicController.onSkip()
-            if (uiState.value.askedQuestions.size == logicController.maxQuestions+1) {
+            if (uiState.value.askedQuestions.size == logicController.maxQuestions) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true,
                 )
@@ -121,6 +123,8 @@ class QuestionViewModel (
                     backPossible = false
                 )
             }
+
+
 
         }
     }
