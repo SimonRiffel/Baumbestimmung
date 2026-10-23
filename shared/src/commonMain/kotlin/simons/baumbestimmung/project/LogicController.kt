@@ -66,7 +66,6 @@ class LogicController {
                 askedQuestionList.add(allTheSame)
                 continue
             }
-            println("Id: $characteristicId, Score: $score")
             questionScoreList[characteristicId] = score
         }
         val bestScore = questionScoreList.minByOrNull { it.value }
@@ -104,16 +103,9 @@ class LogicController {
         treeListForUI = remainingTreesForUI.toMutableList()
 
         eliminatedChars = emptyList<Characteristic>().toMutableList()
-        //ToDo: Fix letzte Frage - warum wird die verscchwindet die letzte frage aus möglichen Set?
-        println(askedQuestionList.size)
-        println(maxQuestions)
-        println(currentQuestion!!.question)
-        try {
-            if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions + 1) {
-                findNextQuestion()
-            }
-        } catch (e: Exception) {
-            println("Error: $e")
+
+        if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions+1) {
+            findNextQuestion()
         }
 
         if (eliminatedTreeChars.isNotEmpty()){
@@ -136,11 +128,8 @@ class LogicController {
 
         eliminatedChars = emptyList<Characteristic>().toMutableList()
         askedQuestionList.add(currentQuestion!!)
-        try {
-        if (askedQuestionList.size != maxQuestions +1 ) {
+        if (askedQuestionList.size != maxQuestions+1) {
             findNextQuestion()
-        }} catch (e: Exception) {
-            println("Error: $e")
         }
     }
 
@@ -150,11 +139,9 @@ class LogicController {
             val previousStepTree = historyTrees.last()
             val previousQuestion = previousStepTreeChars.question
             val previousTreeChars = previousStepTreeChars.eliminatedTrees
-            val previousTree = previousStepTree.eliminatedTrees
-            println("previousQuestion: $previousQuestion")
             askedQuestionList.removeAll(previousQuestion)
             possibleTreeCharList.addAll(previousTreeChars)
-            treeListForUI.addAll(previousTree)
+            treeListForUI.addAll(previousStepTree.eliminatedTrees)
             historyTreeChars.removeLast()
             historyTrees.removeLast()
             currentQuestion = findNextQuestion()
