@@ -12,7 +12,7 @@ class LogicController {
     private var possibleTreeCharList = mutableListOf<TreeChars>()
     private var eliminatedChars = mutableListOf<Characteristic>()
     private var historyTreeChars = mutableListOf<HistoryStepTreeChars>()
-     var historyTrees = mutableListOf<HistoryStepTree>()
+    var historyTrees = mutableListOf<HistoryStepTree>()
 
 
     suspend fun onRestart () {
