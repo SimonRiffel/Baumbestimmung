@@ -32,9 +32,12 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -84,19 +87,15 @@ fun IdentificationScreenContent(
     val shantallSansRegular = FontFamily(
         Font(Res.font.shantellsans_regular, FontWeight.Normal, FontStyle.Italic)
     )
-    val shantallSansRegularLight = FontFamily(
-        Font(Res.font.shantellsans_regular, FontWeight.Light, FontStyle.Italic)
-    )
-
 
     Scaffold (
-        bottomBar = {
-            Row(
+        topBar = {
+            Row (
                 modifier = Modifier
-                    .padding(bottom = 40.dp)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
-            ) {
+                    .fillMaxWidth()
+                    .padding(top = 45.dp, bottom = 30.dp),
+                horizontalArrangement = Arrangement.Center
+            ){
                 IdentificationToMainNavigationButton(navController)
                 RestartButton(onRestart = onRestart)
                 Button(
@@ -107,20 +106,6 @@ fun IdentificationScreenContent(
                         val hasCharacteristic = true
                         onDatabaseTestButton(characteristicId, hasCharacteristic)
                     }) { Text(text = "DB", fontFamily = shantallSansRegularBold,) }
-            }
-        },
-        topBar = {
-            Row (
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 20.dp),
-                horizontalArrangement = Arrangement.Center
-            ){
-                Text(
-                    text = "Baumidentifikation",
-                    fontFamily = shantallSansRegularBold,
-                    fontSize = MaterialTheme.typography.titleLarge.fontSize,
-                )
             }
         }
     )
@@ -176,14 +161,13 @@ fun IdentificationScreenContent(
 
         Column(
             modifier = Modifier
-                .padding(innerPadding)
-                .padding(horizontal = 35.dp),
+                .padding(innerPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (!questionUiState.treeFound && !questionUiState.allQuestionsAsked) {
                 Row(
                     modifier = Modifier
-                        .padding(0.dp)
+                        .padding(horizontal = 35.dp)
                         .fillMaxWidth()
                 ) {
                     if (!questionUiState.showPossibleAnswers) {
@@ -198,7 +182,12 @@ fun IdentificationScreenContent(
                                 .fillMaxWidth(0.6f)
                                 .fillMaxHeight(0.5f)
                                 .background(Color.White)
-                                .verticalScroll(rememberScrollState())
+                                .padding(10.dp)
+                                .verticalScroll(rememberScrollState()),
+                            textAlign = TextAlign.Center,
+                            style = TextStyle.Default.copy(
+                                lineBreak = LineBreak.Paragraph
+                            )
                         )
                         Text(
                             modifier = Modifier
@@ -259,31 +248,39 @@ fun IdentificationScreenContent(
 
                     }
                 }
+
                 Row(
                     modifier = Modifier
-                        .padding(10.dp)
+                        .padding(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(30.dp)
                 ) {
                     Button(
-                        modifier = Modifier,
+                        modifier = Modifier
+                            .width(150.dp),
                         border = BorderStroke(2.dp, color = Color.Black),
                         onClick = {onAnswerButton(true)})
                     { Text(text = "ja", fontFamily = shantallSansRegularBold,) }
                     Button(
+                        modifier = Modifier
+                            .width(150.dp),
                         border = BorderStroke(2.dp, color = Color.Black),
                         onClick = {onAnswerButton(false)}
                     ) { Text(text = "nein", fontFamily = shantallSansRegularBold,) }
                 }
                 Button(
+                    modifier = Modifier
+                        .width(150.dp),
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = onSkipButton,
                 )
-                { Text(text = "überspringen", fontFamily = shantallSansRegularBold,) }
+                { Text(text = "weiß nicht", fontFamily = shantallSansRegularBold,) }
 
-                Row (
-                    modifier = Modifier
-                        .padding(10.dp),
-                ){
+                Spacer(modifier = Modifier
+                    .height(30.dp))
+
                     Button(
+                        modifier = Modifier
+                            .width(200.dp),
                         border = BorderStroke(2.dp, color = Color.Black),
                         onClick = onBackButton,
                         enabled = questionUiState.backPossible
@@ -301,7 +298,7 @@ fun IdentificationScreenContent(
                             "Frage Anzeigen"
                         },
                         fontFamily = shantallSansRegularBold,) }
-                }
+
             } else if (questionUiState.treeFound) {
                 Card(
                     modifier = Modifier
