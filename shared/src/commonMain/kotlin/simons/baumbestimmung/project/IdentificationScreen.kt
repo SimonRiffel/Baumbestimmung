@@ -319,6 +319,7 @@ fun IdentificationScreenContent(
                     border = BorderStroke(2.dp, color = Color.Black),
                     onClick = onBackButton
                 ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
+
             } else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
                 Column {
                     Text(
