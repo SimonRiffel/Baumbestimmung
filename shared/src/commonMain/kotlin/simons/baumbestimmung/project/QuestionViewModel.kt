@@ -45,7 +45,7 @@ class QuestionViewModel (
             _uiState.value = _uiState.value.copy(
                 dbTest = false,
                 possibleTreeList = logicController.eliminateTreesByAnswer(userAnswer),
-                nextQuestion = logicController.actualQuestion!!.question,
+                nextQuestion = logicController.currentQuestion!!.question,
                 backPossible = true
             )
             setAskedQuestions()
@@ -74,7 +74,7 @@ class QuestionViewModel (
                 )
             } else {
                 _uiState.value = _uiState.value.copy(
-                    nextQuestion = logicController.actualQuestion!!.question,
+                    nextQuestion = logicController.currentQuestion!!.question,
                     backPossible = true
                 )
                 setAskedQuestions()
@@ -93,7 +93,7 @@ class QuestionViewModel (
                 allQuestionsAsked = false,
                 backPossible = false,
                 possibleTreeList = logicController.treeListForUI,
-                nextQuestion = logicController.actualQuestion!!.question,
+                nextQuestion = logicController.currentQuestion!!.question,
                 askedQuestions = emptyList<Characteristic>()
             )
         }
@@ -109,7 +109,7 @@ class QuestionViewModel (
             _uiState.value = _uiState.value.copy(
                 possibleTreeList = logicController.treeListForUI,
                 askedQuestions = logicController.askedQuestionList,
-                nextQuestion = logicController.actualQuestion!!.question,
+                nextQuestion = logicController.currentQuestion!!.question,
                 allQuestionsAsked = false,
                 treeFound = false
             )
@@ -123,6 +123,12 @@ class QuestionViewModel (
         }
     }
 
+    fun onShowPossibleAnswers(){
+        _uiState.value = _uiState.value.copy(
+            showPossibleAnswers = !uiState.value.showPossibleAnswers
+        )
+    }
+
 
     /**
      * Methode zum testen der DB
@@ -131,7 +137,7 @@ class QuestionViewModel (
         characteristicId: Int, hasCharacteristic: Boolean
     ) {
         _uiState.value = _uiState.value.copy(
-            dbTest = true
+            dbTest = !uiState.value.dbTest
         )
         println("DBTEST: ${uiState.value.dbTest}")
 

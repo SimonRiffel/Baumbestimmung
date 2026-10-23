@@ -9,6 +9,7 @@ data class QuestionUiState (
     val askedQuestions: List<Characteristic> = emptyList(),
     val treeFound: Boolean = false,
     val allQuestionsAsked: Boolean = false,
-    val backPossible: Boolean = false
+    val backPossible: Boolean = false,
+    val showPossibleAnswers : Boolean = false,
     )
 

@@ -62,7 +62,8 @@ fun IdentificationScreen(
         onAnswerButton = { questionViewModel.handleAnswer(it) },
         onSkipButton = { questionViewModel.handleSkip() },
         onDatabaseTestButton = {charId, hasChar -> questionViewModel.databaseCheck(charId, hasChar) },
-        onBackButton = {questionViewModel.onBack()}
+        onBackButton = {questionViewModel.onBack()},
+        onShowPossibleAnswers = {questionViewModel.onShowPossibleAnswers()}
     )
 }
 
@@ -75,6 +76,7 @@ fun IdentificationScreenContent(
     onSkipButton: () -> Unit,
     onDatabaseTestButton: (Int, Boolean) -> Unit,
     onBackButton: () -> Unit,
+    onShowPossibleAnswers: () -> Unit,
 ) {
     val shantallSansRegularBold = FontFamily(
         Font(Res.font.shantellsans_regular, FontWeight.Bold, FontStyle.Italic)
@@ -99,6 +101,7 @@ fun IdentificationScreenContent(
                 RestartButton(onRestart = onRestart)
                 Button(
                     border = BorderStroke(2.dp, color = Color.Black),
+                    enabled = questionUiState.showPossibleAnswers,
                     onClick = {
                         val characteristicId = 1
                         val hasCharacteristic = true
@@ -174,7 +177,6 @@ fun IdentificationScreenContent(
         Column(
             modifier = Modifier
                 .padding(innerPadding)
-                .fillMaxSize()
                 .padding(horizontal = 35.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -182,10 +184,10 @@ fun IdentificationScreenContent(
                 Row(
                     modifier = Modifier
                         .padding(0.dp)
-                        .fillMaxHeight(0.3f)
                         .fillMaxWidth()
                 ) {
-                    Text(
+                    if (!questionUiState.showPossibleAnswers) {
+                        Text(
                             text = questionUiState.nextQuestion,
                             fontFamily = shantallSansRegular,
                             modifier = Modifier
@@ -194,18 +196,68 @@ fun IdentificationScreenContent(
                                     color = Color.Blue
                                 )
                                 .fillMaxWidth(0.6f)
-                                .fillMaxHeight(1f)
+                                .fillMaxHeight(0.5f)
                                 .background(Color.White)
                                 .verticalScroll(rememberScrollState())
                         )
-                    Text(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(Color.White)
-                            .border(1.dp, Color.Black)
-                            .fillMaxHeight(1f),
-                        text = "Platzhalter für bild"
-                    )
+                        Text(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(Color.White)
+                                .border(1.dp, Color.Black)
+                                .fillMaxHeight(0.5f),
+                            text = "Platzhalter für bild"
+                        )
+                    } else if (questionUiState.showPossibleAnswers) {
+                        if (questionUiState.dbTest) {
+                            LazyColumn(
+                                modifier = Modifier
+                                    .fillMaxHeight(0.5f)
+                                    .fillMaxWidth()
+                                    .background(Color.White)
+                            ) {
+                                items(
+                                    questionUiState.treeListDBTest
+                                ) { tree ->
+                                    Card(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(vertical = 4.dp),
+                                        elevation = CardDefaults.cardElevation(2.dp)
+                                    ) {
+                                        Column(modifier = Modifier.padding(8.dp)) {
+                                            Text(text = "Eigenschaft 1: ${tree.characteristicId}", fontFamily = shantallSansRegular,)
+                                            Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}", fontFamily = shantallSansRegular,)
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier
+                                    .fillMaxHeight(0.5f)
+                                    .fillMaxWidth()
+                                    .background(Color.White)
+                            ) {
+                                items(
+                                    questionUiState.possibleTreeList
+                                ) { tree ->
+                                    Card(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(vertical = 4.dp),
+                                        elevation = CardDefaults.cardElevation(2.dp)
+                                    ) {
+                                        Column(modifier = Modifier.padding(8.dp)) {
+                                            Text(text = "Name: ${tree.name}", fontFamily = shantallSansRegular,)
+                                            Text(text = "Lateinischer Name: ${tree.latinName}", fontFamily = shantallSansRegular,)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                    }
                 }
                 Row(
                     modifier = Modifier
@@ -221,69 +273,34 @@ fun IdentificationScreenContent(
                         onClick = {onAnswerButton(false)}
                     ) { Text(text = "nein", fontFamily = shantallSansRegularBold,) }
                 }
+                Button(
+                    border = BorderStroke(2.dp, color = Color.Black),
+                    onClick = onSkipButton,
+                )
+                { Text(text = "überspringen", fontFamily = shantallSansRegularBold,) }
+
                 Row (
                     modifier = Modifier
-                        .padding(10.dp)
-                ) {
-                    Button(
-                        border = BorderStroke(2.dp, color = Color.Black),
-                        onClick = onSkipButton,
-                    )
-                    { Text(text = "überspringen", fontFamily = shantallSansRegularBold,) }
+                        .padding(10.dp),
+                ){
                     Button(
                         border = BorderStroke(2.dp, color = Color.Black),
                         onClick = onBackButton,
                         enabled = questionUiState.backPossible
                     )
-                    { Text(text = "zurück", fontFamily = shantallSansRegularBold,) }
-                }
+                    { Text(text = "Letzte Frage", fontFamily = shantallSansRegularBold,) }
 
-                if (questionUiState.dbTest) {
-                    LazyColumn(
-                        modifier = Modifier
-                            .height(200.dp)
-                            .fillMaxWidth()
-                            .background(Color.White)
-                    ) {
-                        items(
-                            questionUiState.treeListDBTest
-                        ) { tree ->
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 4.dp),
-                                elevation = CardDefaults.cardElevation(2.dp)
-                            ) {
-                                Column(modifier = Modifier.padding(8.dp)) {
-                                    Text(text = "Eigenschaft 1: ${tree.characteristicId}", fontFamily = shantallSansRegular,)
-                                    Text(text = "Eigenschaft 2: ${tree.hasCharacteristic}", fontFamily = shantallSansRegular,)
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .height(200.dp)
-                            .fillMaxWidth()
-                            .background(Color.White)
-                    ) {
-                        items(
-                            questionUiState.possibleTreeList
-                        ) { tree ->
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 4.dp),
-                                elevation = CardDefaults.cardElevation(2.dp)
-                            ) {
-                                Column(modifier = Modifier.padding(8.dp)) {
-                                    Text(text = "Name: ${tree.name}", fontFamily = shantallSansRegular,)
-                                    Text(text = "Lateinischer Name: ${tree.latinName}", fontFamily = shantallSansRegular,)
-                                }
-                            }
-                        }
-                    }
+                    Button(
+                        border = BorderStroke(2.dp, color = Color.Black),
+                        onClick = onShowPossibleAnswers,
+                    )
+                    { Text(text =
+                        if(!questionUiState.showPossibleAnswers){
+                        "Mögliche Bäume (${questionUiState.possibleTreeList.size})"}
+                        else {
+                            "Frage Anzeigen"
+                        },
+                        fontFamily = shantallSansRegularBold,) }
                 }
             } else if (questionUiState.treeFound) {
                 Card(
@@ -385,11 +402,12 @@ fun IdentificationScreenPreview(){
         treeFound = false,
         allQuestionsAsked = false,
         dbTest = false,
+        showPossibleAnswers = false,
         possibleTreeList = listOf(
             Tree(1, "Birke", "Populus", "asasdf"),
             Tree(2, "Birke", "Populus", "asdfsdf"),
             Tree(3, "Birke", "Populus", "asadafsdf"),
-            )
+        )
     )
     IdentificationScreenContent(
         navController = rememberNavController(),
@@ -398,7 +416,8 @@ fun IdentificationScreenPreview(){
         onAnswerButton = { _ -> },
         onSkipButton = { },
         onDatabaseTestButton = {_, _ -> },
-        onBackButton = { },)
+        onBackButton = { },
+        onShowPossibleAnswers = { })
 }
 
 

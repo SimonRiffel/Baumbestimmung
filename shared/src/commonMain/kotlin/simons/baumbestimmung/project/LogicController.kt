@@ -6,7 +6,7 @@ class LogicController {
 
     var askedQuestionList = mutableListOf<Characteristic>()
     var treeListForUI = mutableListOf<Tree> ()
-    var actualQuestion : Characteristic? = null
+    var currentQuestion : Characteristic? = null
     var maxQuestions: Int = 0
     private val dbController = DBController()
     private var possibleTreeCharList = mutableListOf<TreeChars>()
@@ -22,7 +22,7 @@ class LogicController {
         historyTreeChars.clear()
         historyTrees.clear()
         eliminatedChars.clear()
-        actualQuestion = null
+        currentQuestion = null
         maxQuestions = getQuestionCount()
 
         loadAllTreeCharacters()
@@ -72,7 +72,7 @@ class LogicController {
         val nextId = bestScore!!.key
         val nextQuestion = dbController.getCharacteristicById(nextId)
         eliminatedChars.add(nextQuestion)
-        actualQuestion = nextQuestion
+        currentQuestion = nextQuestion
         return nextQuestion
     }
 
@@ -91,7 +91,7 @@ class LogicController {
 
     suspend fun eliminateTreesByAnswer(userAnswer: Boolean): List<Tree> {
 
-        val questionId = actualQuestion!!.characteristicId
+        val questionId = currentQuestion!!.characteristicId
         val treesWithChosenChar = dbController.getTreeCharsByCharacteristic(questionId, userAnswer)
 
         val validTreeIds = treesWithChosenChar.map { it.treeId }.toSet()
@@ -116,7 +116,7 @@ class LogicController {
             historyTrees.add(HistoryStepTree(eliminatedChars, eliminatedTreesForUi, false))
         }
 
-        askedQuestionList.add(actualQuestion!!)
+        askedQuestionList.add(currentQuestion!!)
 
         return treeListForUI
     }
@@ -127,7 +127,7 @@ class LogicController {
         historyTrees.add(HistoryStepTree(eliminatedChars, emptyList(), true))
 
         eliminatedChars = emptyList<Characteristic>().toMutableList()
-        askedQuestionList.add(actualQuestion!!)
+        askedQuestionList.add(currentQuestion!!)
         if (askedQuestionList.size != maxQuestions+1) {
             findNextQuestion()
         }
@@ -144,7 +144,7 @@ class LogicController {
             treeListForUI.addAll(previousStepTree.eliminatedTrees)
             historyTreeChars.removeLast()
             historyTrees.removeLast()
-            actualQuestion = findNextQuestion()
+            currentQuestion = findNextQuestion()
         }
     }
 
