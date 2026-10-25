@@ -70,6 +70,7 @@ class LogicController {
             questionScoreList[characteristicId] = score
         }
         val bestScore = questionScoreList.minByOrNull { it.value }
+        //wegen Skip alles -> Back -> antwort -> findnextquestion Nullbug!
         if (bestScore == null) {
             currentQuestion == null
             return null
