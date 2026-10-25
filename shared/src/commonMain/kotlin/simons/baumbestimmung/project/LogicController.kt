@@ -45,7 +45,7 @@ class LogicController {
     /**
      * Funktion um die nächste frage zu finden
      */
-    private suspend fun findNextQuestion (): Characteristic {
+    private suspend fun findNextQuestion (): Characteristic? {
         val previousQuestionIds =  mutableListOf<Int>()
         val questionScoreList = mutableMapOf<Int, Int>()
         val groupedCharacteristics = possibleTreeCharList.groupBy { it.characteristicId }
@@ -70,7 +70,11 @@ class LogicController {
             questionScoreList[characteristicId] = score
         }
         val bestScore = questionScoreList.minByOrNull { it.value }
-        val nextId = bestScore!!.key
+        if (bestScore == null) {
+            currentQuestion == null
+            return null
+        }
+        val nextId = bestScore.key
         val nextQuestion = dbController.getCharacteristicById(nextId)
         currentQuestion = nextQuestion
         return nextQuestion
@@ -129,16 +133,14 @@ class LogicController {
 
 
     suspend fun onSkip () {
-
         eliminatedChars.add(currentQuestion!!)
+        askedQuestionList.add(currentQuestion!!)
 
         historyTreeChars.add(HistoryStepTreeChars(eliminatedChars, emptyList(), true))
         historyTrees.add(HistoryStepTree(eliminatedChars, emptyList(), true))
 
-        askedQuestionList.add(currentQuestion!!)
-
         eliminatedChars = emptyList<Characteristic>().toMutableList()
-
+        println("LCONSkip before findNextQuestion, askedQuestions.size: ${askedQuestionList.size} ")
         if (askedQuestionList.size != maxQuestions) {
             findNextQuestion()
         }
