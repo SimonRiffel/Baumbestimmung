@@ -249,8 +249,7 @@ fun IdentificationScreenContent(
                 Button(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 35.dp)
-                        .background(Color.White),
+                        .padding(horizontal = 35.dp),
                     border = BorderStroke(2.dp, color = Color.Black),
                     shape = RectangleShape,
                     colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
