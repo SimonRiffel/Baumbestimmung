@@ -1,6 +1,8 @@
 package simons.baumbestimmung.project
 
-
+/**
+ * UI-State
+ */
 data class QuestionUiState (
     val possibleTreeList: List<Tree> = emptyList(),
     val treeListDBTest: List<TreeChars> = emptyList(),

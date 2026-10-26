@@ -28,7 +28,9 @@ import baumbestimmung.shared.generated.resources.char23
 import baumbestimmung.shared.generated.resources.failure
 import org.jetbrains.compose.resources.DrawableResource
 
-
+/**
+ * Mapper um string und link umzuwandeln
+ */
 object QuestionImageMapper {
     fun getQuestionImage(questionImage : String): DrawableResource {
         return when (questionImage) {

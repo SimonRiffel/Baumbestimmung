@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -28,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -80,6 +82,8 @@ fun IdentificationScreenContent(
     onBackButton: () -> Unit,
     onShowPossibleAnswers: () -> Unit,
 ) {
+
+
     val shantallSansRegularBold = FontFamily(
         Font(Res.font.shantellsans_regular, FontWeight.Bold, FontStyle.Italic)
     )
@@ -88,6 +92,10 @@ fun IdentificationScreenContent(
     )
     val buttonBackgroundColor = Color(0xFF52284D)
 
+
+    /**
+     * Topbar
+     */
     Scaffold (
         topBar = {
             Row (
@@ -101,17 +109,26 @@ fun IdentificationScreenContent(
             }
         }
     )
+
+    /**
+     * Innerer Inhalt
+     */
     { innerPadding ->
 
+        /**Hintergrund
+         *
+         */
         Box(
             modifier = Modifier
                 .background(Color.White)
                 .fillMaxSize(),
         ) {
+
             Row(
                 modifier = Modifier
-                    .fillMaxSize()
-            ) {
+                    .fillMaxSize())
+            {
+
                 Image(
                     painter = painterResource(Res.drawable.left),
                     contentDescription = null,
@@ -119,15 +136,14 @@ fun IdentificationScreenContent(
                         .fillMaxHeight(0.8f)
                         .fillMaxWidth(0.4f),
                     contentScale = ContentScale.FillHeight,
-                    alignment = Alignment.TopStart
+                    alignment = Alignment.TopStart)
 
-                )
                 Spacer(
                     modifier = Modifier
                         .fillMaxWidth(0.2f)
                         .fillMaxHeight(0.8f)
-                        .background(Color.White)
-                )
+                        .background(Color.White))
+
                 Image(
                     painter = painterResource(Res.drawable.right),
                     contentDescription = null,
@@ -135,9 +151,8 @@ fun IdentificationScreenContent(
                         .fillMaxHeight(0.8f)
                         .fillMaxWidth(),
                     contentScale = ContentScale.FillHeight,
-                    alignment = Alignment.TopEnd
-                )
-            }
+                    alignment = Alignment.TopEnd) }
+
             Image(
                 painter = painterResource(Res.drawable.bottom),
                 contentDescription = null,
@@ -147,24 +162,29 @@ fun IdentificationScreenContent(
                     .fillMaxWidth(),
                 contentScale = ContentScale.FillHeight,
                 alignment = Alignment.BottomCenter,
-                colorFilter = ColorFilter.tint(Color.White, BlendMode.Multiply),
-            )
+                colorFilter = ColorFilter.tint(Color.White, BlendMode.Multiply),)
         }
 
-
+        /**
+         * Frage und Beispielbild und mögliche Antworten
+         */
         Column(
             modifier = Modifier
                 .padding(innerPadding),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+            horizontalAlignment = Alignment.CenterHorizontally,)
+        {
             if (!questionUiState.treeFound && !questionUiState.allQuestionsAsked) {
+
                 Row(
                     modifier = Modifier
                         .padding(horizontal = 35.dp)
                         .fillMaxWidth()
-                        .border(width = 2.dp, color = if(!questionUiState.showPossibleAnswers){ Color.Black} else Color.Transparent),
-                ) {
+                        .border(width = 2.dp, color = if(!questionUiState.showPossibleAnswers){ Color.Black} else Color.Transparent),)
+                {
                     if (!questionUiState.showPossibleAnswers) {
+                        /**
+                         * Frage
+                         */
                         Text(
                             text = questionUiState.nextQuestion,
                             fontFamily = shantallSansRegular,
@@ -174,13 +194,14 @@ fun IdentificationScreenContent(
                                 .fillMaxHeight(0.5f)
                                 .background(Color.White)
                                 .padding(10.dp)
-                                .verticalScroll(rememberScrollState()),
+                                .verticalScroll(rememberScrollState())
+                                .wrapContentHeight(align = Alignment.CenterVertically),
                             textAlign = TextAlign.Center,
                             style = TextStyle.Default.copy(
-                                lineBreak = LineBreak.Paragraph
-                            )
-                        )
-
+                                lineBreak = LineBreak.Paragraph))
+                        /**
+                         * Beispielbild
+                         */
                         Image(
                             painter = painterResource(QuestionImageMapper.getQuestionImage(questionUiState.questionImage)),
                             contentDescription = null,
@@ -188,25 +209,30 @@ fun IdentificationScreenContent(
                                 .fillMaxWidth()
                                 .background(Color.White)
                                 .border(1.dp, Color.Black)
-                                .fillMaxHeight(0.5f),
-                        )
+                                .fillMaxHeight(0.5f),)
 
                     } else if (questionUiState.showPossibleAnswers) {
+                        /**
+                         * Mögliche Bäume
+                         */
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxHeight(0.5f)
                                 .fillMaxWidth()
-                                .background(Color.Transparent)
-                        ) {
+                                .background(Color.Transparent))
+                        {
+
                             items(
-                                questionUiState.possibleTreeList
-                            ) { tree ->
+                                questionUiState.possibleTreeList)
+
+                            { tree ->
+
                                 Card(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(vertical = 4.dp),
-                                    elevation = CardDefaults.cardElevation(2.dp)
-                                ) {
+                                    elevation = CardDefaults.cardElevation(2.dp))
+                                {
                                     Column(modifier = Modifier.padding(8.dp)) {
                                         Text(text = "Name: ${tree.name}", fontFamily = shantallSansRegular,)
                                         Text(text = "Lateinischer Name: ${tree.latinName}", fontFamily = shantallSansRegular,)
@@ -216,6 +242,10 @@ fun IdentificationScreenContent(
                         }
                     }
                 }
+
+                /**
+                 * Umschaltbutton Frage/mögliche Bäume
+                 */
                 Button(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -224,24 +254,23 @@ fun IdentificationScreenContent(
                     border = BorderStroke(2.dp, color = Color.Black),
                     shape = RectangleShape,
                     colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
-                    onClick = onShowPossibleAnswers,
-                )
+                    onClick = onShowPossibleAnswers,)
                 { Text(text =
-                    if(!questionUiState.showPossibleAnswers){
-                        "Mögliche Bäume (${questionUiState.possibleTreeList.size})"}
-                    else {
-                        "Frage Anzeigen"
-                    },
-                    fontFamily = shantallSansRegularBold,) }
+                    if(!questionUiState.showPossibleAnswers){ "Mögliche Bäume (${questionUiState.possibleTreeList.size})"}
+                    else { "Frage Anzeigen" }, fontFamily = shantallSansRegularBold,) }
 
                 Spacer(modifier = Modifier
                     .height(20.dp))
 
+                /**
+                 * Ja nein Vielleichtknöpfe
+                 */
                 Row(
                     modifier = Modifier
                         .padding(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(20.dp)
-                ) {
+                    horizontalArrangement = Arrangement.spacedBy(20.dp))
+                {
+
                     Button(
                         modifier = Modifier
                             .width(150.dp),
@@ -250,6 +279,8 @@ fun IdentificationScreenContent(
                         colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
                         onClick = {onAnswerButton(true)})
                     { Text(text = "ja", fontFamily = shantallSansRegularBold,) }
+
+
                     Button(
                         modifier = Modifier
                             .width(150.dp),
@@ -259,6 +290,7 @@ fun IdentificationScreenContent(
                         onClick = {onAnswerButton(false)}
                     ) { Text(text = "nein", fontFamily = shantallSansRegularBold,) }
                 }
+
                 Button(
                     modifier = Modifier
                         .width(150.dp),
@@ -271,6 +303,9 @@ fun IdentificationScreenContent(
                 Spacer(modifier = Modifier
                     .height(30.dp))
 
+                /**Zurückknopf
+                 * 
+                 */
                 Button(
                     modifier = Modifier
                         .width(150.dp),
@@ -278,26 +313,24 @@ fun IdentificationScreenContent(
                     colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
                     onClick = onBackButton,
                     enabled = questionUiState.backPossible && !questionUiState.showPossibleAnswers,
-                )
-                { Text(text = "Letzte Frage", fontFamily = shantallSansRegularBold,) }
-
+                ) { Text(text = "Letzte Frage", fontFamily = shantallSansRegularBold,) }
 
             } else if (questionUiState.treeFound) {
+
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 50.dp),
-                    elevation = CardDefaults.cardElevation(2.dp)
-                ) {
+                    elevation = CardDefaults.cardElevation(2.dp))
+                {
+
                     Column(modifier = Modifier.padding(8.dp)) {
-                        Text(
-                            text = "Herzlichen Glückwunsch, der Baum wurde gefunden!",
-                            fontFamily = shantallSansRegular,
-                        )
+                        Text(text = "Herzlichen Glückwunsch, der Baum wurde gefunden!", fontFamily = shantallSansRegular,)
                         Text(text = "Lateinischer Name: ${questionUiState.possibleTreeList[0].latinName}",fontFamily = shantallSansRegular,)
                         Text(text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}", fontFamily = shantallSansRegular,)
                     }
                 }
+
                 Button(
                     border = BorderStroke(2.dp, color = Color.Black),
                     colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
@@ -305,16 +338,17 @@ fun IdentificationScreenContent(
                 ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
 
             } else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
+
                 Column {
-                    Text(
-                        text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
-                        fontFamily = shantallSansRegular,
-                    )
+                    Text(text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
+                        fontFamily = shantallSansRegular,)
+
                     Button(
                         border = BorderStroke(2.dp, color = Color.Black),
                         colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
                         onClick = onBackButton
                     ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
+
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxHeight(0.8f)
@@ -322,6 +356,7 @@ fun IdentificationScreenContent(
                             .background(Color.White)
                     ) {
                         items(questionUiState.possibleTreeList) { tree ->
+
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -375,9 +410,6 @@ fun RestartButton (
 }
 
 
-
-
-
 @Composable
 @Preview
 fun IdentificationScreenPreview(){
@@ -401,5 +433,4 @@ fun IdentificationScreenPreview(){
         onBackButton = { },
         onShowPossibleAnswers = { })
 }
-
 

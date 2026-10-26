@@ -52,6 +52,9 @@ fun MainMenuScreen(
 
     Box(modifier = Modifier
         .fillMaxSize(),) {
+        /**
+         * Hintergrund
+         */
         Box(
             modifier = Modifier
                 .background(Color.White)
@@ -98,7 +101,9 @@ fun MainMenuScreen(
                 colorFilter = ColorFilter.tint(Color.White, BlendMode.Multiply),
             )
         }
-
+        /**
+         * Buttons
+         */
         Column(
             modifier = Modifier
                 .fillMaxSize()

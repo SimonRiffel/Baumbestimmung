@@ -128,6 +128,9 @@ class QuestionViewModel (
         }
     }
 
+    /**
+     * Umschaltung Frage/mögliche Antworten
+     */
     fun onShowPossibleAnswers() {
         _uiState.value = _uiState.value.copy(
             showPossibleAnswers = !uiState.value.showPossibleAnswers

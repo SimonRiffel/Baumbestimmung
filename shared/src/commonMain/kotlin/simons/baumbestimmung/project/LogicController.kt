@@ -14,7 +14,9 @@ class LogicController {
     private var historyTreeChars = mutableListOf<HistoryStepTreeChars>()
     var historyTrees = mutableListOf<HistoryStepTree>()
 
-
+    /**
+     * Initialisierung
+     */
     suspend fun onRestart () {
         askedQuestionList.clear()
         possibleTreeCharList.clear()
@@ -82,6 +84,9 @@ class LogicController {
     }
 
 
+    /**
+     * Scoring
+     */
     private fun setScore (charToScore: List<TreeChars>) : Int {
         var score = 0
         for (entry in charToScore) {
@@ -94,6 +99,10 @@ class LogicController {
         return score.absoluteValue
     }
 
+
+    /**
+     * Elimination der Bäume
+     */
     suspend fun eliminateTreesByAnswer(userAnswer: Boolean): List<Tree> {
 
         val questionId = currentQuestion!!.characteristicId
@@ -112,7 +121,6 @@ class LogicController {
         println(maxQuestions)
         println(currentQuestion!!.question)
 
-
         if (eliminatedTreeChars.isNotEmpty()){
             historyTreeChars.add(HistoryStepTreeChars(eliminatedChars, eliminatedTreeChars, false))
             historyTrees.add(HistoryStepTree(eliminatedChars, eliminatedTreesForUi, false))
@@ -123,7 +131,6 @@ class LogicController {
             findNextQuestion()
         }
 
-
         println("EliminateTeeByAnswer: Asked Questions.size. ${askedQuestionList.size}")
         println("CurrentQUestion: ${currentQuestion!!.question}")
 
@@ -133,6 +140,9 @@ class LogicController {
     }
 
 
+    /**
+     * Frage überspringen
+     */
     suspend fun onSkip () {
         eliminatedChars.add(currentQuestion!!)
         askedQuestionList.add(currentQuestion!!)
@@ -147,6 +157,10 @@ class LogicController {
         }
     }
 
+
+    /**
+     * Zurück
+     */
     suspend fun onBack () {
         if (historyTreeChars.isNotEmpty()) {
             val previousStepTreeChars = historyTreeChars.last()
@@ -161,6 +175,10 @@ class LogicController {
         }
     }
 
+
+    /**
+     * Maximale anzahl an fragen aus DB
+     */
     suspend fun getQuestionCount (): Int {
         maxQuestions = dbController.getQuestionNumber()
         return maxQuestions
@@ -168,11 +186,16 @@ class LogicController {
 
 }
 
+
+/**
+ * Datenklassen für History/Zurück
+ */
 data class HistoryStepTreeChars(
     val question: List<Characteristic>,
     val eliminatedTrees: List<TreeChars>,
     val skiped: Boolean
 )
+
 
 data class HistoryStepTree(
     val question: List<Characteristic>,

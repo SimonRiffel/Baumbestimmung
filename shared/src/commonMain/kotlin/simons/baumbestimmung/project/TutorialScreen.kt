@@ -45,6 +45,9 @@ fun TutorialScreen(navController: NavController) {
         modifier = Modifier
             .fillMaxSize()
     ) {
+        /**
+         * Hintergrund
+         */
         Box(
             modifier = Modifier
                 .background(Color.White)
@@ -91,6 +94,9 @@ fun TutorialScreen(navController: NavController) {
                 colorFilter = ColorFilter.tint(Color.White, BlendMode.Multiply),
             )
         }
+        /**
+         * Tutorialinhalt
+         */
         Column(
             modifier = Modifier
                 .fillMaxHeight()
