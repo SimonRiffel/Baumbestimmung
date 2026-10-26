@@ -57,7 +57,7 @@ object QuestionImageMapper {
             "char22" -> Res.drawable.char22
             "char23" -> Res.drawable.char23
             else -> {
-                Res.drawable.char0
+                Res.drawable.failure
             }
         }
     }

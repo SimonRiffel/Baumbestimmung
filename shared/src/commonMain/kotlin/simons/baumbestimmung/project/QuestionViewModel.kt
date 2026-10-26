@@ -17,9 +17,6 @@ class QuestionViewModel (
      * Initialisierung
      */
     init {
-        _uiState.value = _uiState.value.copy(
-            dbTest = false
-        )
         viewModelScope.launch {
             onClickRestart()
             setAskedQuestions()
@@ -45,7 +42,6 @@ class QuestionViewModel (
         viewModelScope.launch {
 
             _uiState.value = _uiState.value.copy(
-                dbTest = false,
                 possibleTreeList = logicController.eliminateTreesByAnswer(userAnswer),
                 nextQuestion = logicController.currentQuestion!!.question,
                 questionImage = logicController.currentQuestion!!.pictureURL!!,
@@ -56,7 +52,7 @@ class QuestionViewModel (
                 _uiState.value = _uiState.value.copy(
                     treeFound = true
                 )
-            } else if (uiState.value.askedQuestions.size == logicController.maxQuestions+1) {
+            } else if (uiState.value.askedQuestions.size == logicController.maxQuestions + 1) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true
                 )
@@ -129,38 +125,12 @@ class QuestionViewModel (
             }
 
 
-
         }
     }
 
-    fun onShowPossibleAnswers(){
+    fun onShowPossibleAnswers() {
         _uiState.value = _uiState.value.copy(
             showPossibleAnswers = !uiState.value.showPossibleAnswers
         )
-    }
-
-
-    /**
-     * Methode zum testen der DB
-     */
-    fun databaseCheck(
-        characteristicId: Int, hasCharacteristic: Boolean
-    ) {
-        _uiState.value = _uiState.value.copy(
-            dbTest = !uiState.value.dbTest
-        )
-        println("DBTEST: ${uiState.value.dbTest}")
-
-        viewModelScope.launch {
-            val database = getDatabase()
-            val dao = database.getDao()
-
-            val result: List<TreeChars> =
-                dao.getTreesWithIdAndCharacteristic(characteristicId, hasCharacteristic)
-            val treeList = result.toMutableList()
-            _uiState.value = _uiState.value.copy(
-                treeListDBTest = treeList
-            )
-        }
     }
 }

@@ -29,10 +29,10 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import baumbestimmung.shared.generated.resources.Res
-import baumbestimmung.shared.generated.resources.bottomtrees
+import baumbestimmung.shared.generated.resources.bottom
 import baumbestimmung.shared.generated.resources.shantellsans_regular
-import baumbestimmung.shared.generated.resources.treeleft
-import baumbestimmung.shared.generated.resources.treeright
+import baumbestimmung.shared.generated.resources.left
+import baumbestimmung.shared.generated.resources.right
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 
@@ -55,35 +55,35 @@ fun TutorialScreen(navController: NavController) {
                     .fillMaxSize()
             ) {
                 Image(
-                    painter = painterResource(Res.drawable.treeleft),
+                    painter = painterResource(Res.drawable.left),
                     contentDescription = null,
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    contentScale = ContentScale.Fit,
+                        .fillMaxHeight(0.8f),
+                    contentScale = ContentScale.FillHeight,
                     alignment = Alignment.TopStart
 
                 )
                 Spacer(
                     modifier = Modifier
                         .width(60.dp)
-                        .fillMaxHeight()
+                        .fillMaxHeight(0.8f)
                         .background(Color.White)
                 )
                 Image(
-                    painter = painterResource(Res.drawable.treeright),
+                    painter = painterResource(Res.drawable.right),
                     contentDescription = null,
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight(),
-                    contentScale = ContentScale.Fit,
+                        .fillMaxHeight(0.8f),
+                    contentScale = ContentScale.FillHeight,
                     alignment = Alignment.TopEnd
                 )
             }
             Image(
-                painter = painterResource(Res.drawable.bottomtrees),
+                painter = painterResource(Res.drawable.bottom),
                 contentDescription = null,
                 modifier = Modifier
+                    .fillMaxHeight(0.2f)
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth(),
                 contentScale = ContentScale.FillHeight,

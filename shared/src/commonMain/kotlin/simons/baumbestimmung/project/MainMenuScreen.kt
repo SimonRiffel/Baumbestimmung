@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,9 +33,9 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import baumbestimmung.shared.generated.resources.Res
 import baumbestimmung.shared.generated.resources.shantellsans_regular
-import baumbestimmung.shared.generated.resources.bottomtrees
-import baumbestimmung.shared.generated.resources.treeleft
-import baumbestimmung.shared.generated.resources.treeright
+import baumbestimmung.shared.generated.resources.bottom
+import baumbestimmung.shared.generated.resources.left
+import baumbestimmung.shared.generated.resources.right
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 
@@ -46,6 +47,8 @@ fun MainMenuScreen(
     val shantallSansRegularBold = FontFamily(
         Font(Res.font.shantellsans_regular, FontWeight.Bold, FontStyle.Italic),
     )
+    val buttonBackgroundColor = Color(0xFF52284D)
+
 
     Box(modifier = Modifier
         .fillMaxSize(),) {
@@ -59,35 +62,35 @@ fun MainMenuScreen(
                     .fillMaxSize()
             ) {
                 Image(
-                    painter = painterResource(Res.drawable.treeleft),
+                    painter = painterResource(Res.drawable.left),
                     contentDescription = null,
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    contentScale = ContentScale.Fit,
+                        .fillMaxHeight(0.8f),
+                    contentScale = ContentScale.FillHeight,
                     alignment = Alignment.TopStart
 
                 )
                 Spacer(
                     modifier = Modifier
                         .width(60.dp)
-                        .fillMaxHeight()
+                        .fillMaxHeight(0.8f)
                         .background(Color.White)
                 )
                 Image(
-                    painter = painterResource(Res.drawable.treeright),
+                    painter = painterResource(Res.drawable.right),
                     contentDescription = null,
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight(),
-                    contentScale = ContentScale.Fit,
+                        .fillMaxHeight(0.8f),
+                    contentScale = ContentScale.FillHeight,
                     alignment = Alignment.TopEnd
                 )
             }
             Image(
-                painter = painterResource(Res.drawable.bottomtrees),
+                painter = painterResource(Res.drawable.bottom),
                 contentDescription = null,
                 modifier = Modifier
+                    .fillMaxHeight(0.2f)
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth(),
                 contentScale = ContentScale.FillHeight,
@@ -118,11 +121,11 @@ fun MainMenuScreen(
                         Alignment.CenterVertically
                     ),
                 ) {
-                    MainToIdentificationNavigation(navController, shantallSansRegularBold)
-                    MainToTutorialNavigation(navController, shantallSansRegularBold)
-                    MainToTutorialLibraryNavigation(navController, shantallSansRegularBold)
-                    MainToTutorialStats(navController, shantallSansRegularBold)
-                    CloseButton(shantallSansRegularBold)
+                    MainToIdentificationNavigation(navController, shantallSansRegularBold, buttonBackgroundColor)
+                    MainToTutorialNavigation(navController, shantallSansRegularBold, buttonBackgroundColor)
+                    MainToTutorialLibraryNavigation(navController, shantallSansRegularBold, buttonBackgroundColor)
+                    MainToTutorialStats(navController, shantallSansRegularBold, buttonBackgroundColor)
+                    CloseButton(shantallSansRegularBold, buttonBackgroundColor)
                 }
             Spacer(modifier = Modifier
                 .fillMaxWidth(0.2f))
@@ -137,13 +140,15 @@ fun MainMenuScreen(
 @Composable
 fun MainToIdentificationNavigation(
     navController: NavController,
-    shantallSansRegularBold: FontFamily
+    shantallSansRegularBold: FontFamily,
+    buttonBackgroundColor: Color
 
 ) {
     Button(
         modifier = Modifier
             .width(200.dp),
         border = BorderStroke(2.dp, color = Color.Black),
+        colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
         onClick = {
             navController.navigate("identification") },
     ) {
@@ -153,12 +158,14 @@ fun MainToIdentificationNavigation(
 @Composable
 fun MainToTutorialNavigation(
     navController: NavController,
-    shantallSansRegularBold: FontFamily
+    shantallSansRegularBold: FontFamily,
+    buttonBackgroundColor: Color
 ) {
     Button(
         modifier = Modifier
             .width(200.dp),
         border = BorderStroke(2.dp, color = Color.Black),
+        colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
         onClick = {
             navController.navigate("tutorial") }) {
         Text(text = "Tutorial", fontFamily = shantallSansRegularBold,)
@@ -168,12 +175,14 @@ fun MainToTutorialNavigation(
 @Composable
 fun MainToTutorialLibraryNavigation(
     navController: NavController,
-    shantallSansRegularBold: FontFamily
+    shantallSansRegularBold: FontFamily,
+    buttonBackgroundColor: Color
 ) {
     Button(
         modifier = Modifier
             .width(200.dp),
         border = BorderStroke(2.dp, color = Color.Black),
+        colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
         onClick = {
             navController.navigate("library") },
         enabled = false) {
@@ -184,12 +193,14 @@ fun MainToTutorialLibraryNavigation(
 @Composable
 fun MainToTutorialStats(
     navController: NavController,
-    shantallSansRegularBold: FontFamily
+    shantallSansRegularBold: FontFamily,
+    buttonBackgroundColor: Color
 ) {
     Button(
         modifier = Modifier
             .width(200.dp),
         border = BorderStroke(2.dp, color = Color.Black),
+        colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
         onClick = {
             navController.navigate("stats") },
         enabled = false) {
@@ -199,12 +210,14 @@ fun MainToTutorialStats(
 
 @Composable
 fun CloseButton(
-    shantallSansRegularBold: FontFamily
+    shantallSansRegularBold: FontFamily,
+    buttonBackgroundColor: Color
 ){
     Button(
         modifier = Modifier
             .width(200.dp),
         border = BorderStroke(2.dp, color = Color.Black),
+        colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
         onClick = {},
         enabled = false){
         Text("Schließen", fontFamily = shantallSansRegularBold,)}
