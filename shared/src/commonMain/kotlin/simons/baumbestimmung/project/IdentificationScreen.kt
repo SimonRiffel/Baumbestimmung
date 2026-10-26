@@ -112,7 +112,7 @@ fun IdentificationScreenContent(
     )
     { innerPadding ->
 
-        Box(
+    Box(
             modifier = Modifier
                 .background(Color.White)
                 .fillMaxSize(),
@@ -188,13 +188,15 @@ fun IdentificationScreenContent(
                                 lineBreak = LineBreak.Paragraph
                             )
                         )
-                        Text(
+
+                        Image(
+                            painter = painterResource(QuestionImageMapper.getQuestionImage(questionUiState.questionImage)),
+                            contentDescription = null,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(Color.White)
                                 .border(1.dp, Color.Black)
                                 .fillMaxHeight(0.5f),
-                            text = "Platzhalter für bild"
                         )
 
                     } else if (questionUiState.showPossibleAnswers) {

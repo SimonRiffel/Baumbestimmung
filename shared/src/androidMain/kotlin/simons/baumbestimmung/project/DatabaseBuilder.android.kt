@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import kotlinx.coroutines.Dispatchers
+import java.io.File
 
 lateinit var appContext: Context
 
@@ -16,18 +17,22 @@ actual fun getDatabase(): TreeDatabase {
 
     val dbFile = appContext.getDatabasePath("treeDatabase.db")
 
+    //weil immer kaputt wenn DBfile getauscht - daten aus temp löschen!
+    if (dbFile.exists()) {
+        dbFile.delete()
+        File(dbFile.parent, "treeDatabase.db-journal").delete()
+        File(dbFile.parent, "treeDatabase.db-shm").delete()
+        File(dbFile.parent, "treeDatabase.db-wal").delete()
+    }
+
+
     val builder = Room.databaseBuilder<TreeDatabase>(
         context = appContext,
         name = dbFile.absolutePath
     )
 
-    try { builder.createFromAsset("treeDatabase.db")
-
-    } catch (e: Exception) {
-        println("FEHLER bei createFromAsset:")
-        e.printStackTrace()
-    }
-
+    builder.createFromAsset("treeDatabase.db")
+    builder.fallbackToDestructiveMigration()
     builder.setQueryCoroutineContext(Dispatchers.IO)
     builder.setDriver(BundledSQLiteDriver())
 

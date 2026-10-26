@@ -48,6 +48,7 @@ class QuestionViewModel (
                 dbTest = false,
                 possibleTreeList = logicController.eliminateTreesByAnswer(userAnswer),
                 nextQuestion = logicController.currentQuestion!!.question,
+                questionImage = logicController.currentQuestion!!.pictureURL!!,
                 backPossible = true
             )
             setAskedQuestions()
@@ -79,6 +80,7 @@ class QuestionViewModel (
             } else {
                 _uiState.value = _uiState.value.copy(
                     nextQuestion = logicController.currentQuestion!!.question,
+                    questionImage = logicController.currentQuestion!!.pictureURL!!,
                     backPossible = true
                 )
                 setAskedQuestions()
@@ -98,6 +100,7 @@ class QuestionViewModel (
                 backPossible = false,
                 possibleTreeList = logicController.treeListForUI,
                 nextQuestion = logicController.currentQuestion!!.question,
+                questionImage = logicController.currentQuestion!!.pictureURL!!,
                 askedQuestions = emptyList<Characteristic>()
             )
         }
@@ -114,6 +117,7 @@ class QuestionViewModel (
                 possibleTreeList = logicController.treeListForUI,
                 askedQuestions = logicController.askedQuestionList,
                 nextQuestion = logicController.currentQuestion!!.question,
+                questionImage = logicController.currentQuestion!!.pictureURL!!,
                 allQuestionsAsked = false,
                 treeFound = false
             )

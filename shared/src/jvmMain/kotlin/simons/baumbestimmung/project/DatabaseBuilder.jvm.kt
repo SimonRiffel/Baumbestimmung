@@ -11,7 +11,15 @@ import java.io.File
 actual fun getDatabase(): TreeDatabase {
     val dbFile = File(System.getProperty("java.io.tmpdir"), "treeDatabase.db")
 
-    // Kopieren aus den Resources, falls die Datei noch nicht im Temp-Ordner liegt oder leer ist
+
+    //weil immer kaputt wenn DBfile getauscht - daten aus temp löschen!
+    if (dbFile.exists()) {
+        dbFile.delete()
+        File(dbFile.parent, "treeDatabase.db-journal").delete()
+        File(dbFile.parent, "treeDatabase.db-shm").delete()
+        File(dbFile.parent, "treeDatabase.db-wal").delete()
+    }
+
     if (!dbFile.exists() || dbFile.length() == 0L) {
         val resourceStream = Thread.currentThread().contextClassLoader?.getResourceAsStream("treeDatabase.db")
             ?: object {}.javaClass.classLoader?.getResourceAsStream("treeDatabase.db")
@@ -28,5 +36,6 @@ actual fun getDatabase(): TreeDatabase {
     )
         .setQueryCoroutineContext(Dispatchers.IO)
         .setDriver(BundledSQLiteDriver())
+        .fallbackToDestructiveMigration()
         .build()
 }
