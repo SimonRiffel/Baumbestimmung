@@ -1,13 +1,15 @@
 package simons.baumbestimmung.project
 
+import androidx.room3.Room
 import androidx.room3.RoomDatabaseConstructor
+import androidx.sqlite.driver.web.WebWorkerSQLiteDriver
+import kotlinx.coroutines.Dispatchers
+import org.w3c.dom.Worker
 
 actual fun getDatabase(): TreeDatabase {
-    error("Database is not supported on WasmJS")
-}
+    return Room.databaseBuilder<TreeDatabase>(name = "treeDatabase.db")
+        .setDriver(WebWorkerSQLiteDriver(worker = Worker("sqlite-worker.js")))
+        .setQueryCoroutineContext(Dispatchers.Default)
+        .build()
 
-actual object DatabaseBuilder : RoomDatabaseConstructor<TreeDatabase> {
-    actual override fun initialize(): TreeDatabase {
-        error("Database is not supported on WasmJS")
-    }
 }

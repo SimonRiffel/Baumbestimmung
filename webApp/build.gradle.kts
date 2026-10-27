@@ -21,8 +21,16 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":shared"))
-
             implementation(libs.compose.ui)
+            implementation(libs.androidx.room.runtime)
+        }
+
+        webMain.dependencies {
+            implementation(libs.androidx.sqlite.web)
+        }
+
+        wasmJsMain.dependencies {
+            implementation(libs.androidx.sqlite.web)
         }
     }
 }

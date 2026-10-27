@@ -82,6 +82,9 @@ kotlin {
             implementation(libs.wrappers.browser)
             implementation(libs.androidx.sqlite.web)
         }
+        wasmJsMain.dependencies {
+            implementation(libs.androidx.sqlite.web)
+        }
         jvmMain.dependencies {
             implementation(libs.androidx.sqlite.bundled)
         }
@@ -99,6 +102,7 @@ dependencies {
     add("kspIosSimulatorArm64", libs.androidx.room.compiler)
     add("kspJvm", libs.androidx.room.compiler)
     add("kspJs", libs.androidx.room.compiler)
+    add("kspWasmJs", libs.androidx.room.compiler)
 }
 
 

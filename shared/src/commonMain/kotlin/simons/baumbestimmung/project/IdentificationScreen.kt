@@ -450,7 +450,7 @@ fun IdentificationScreenPreview(){
     val previewUIState: QuestionUiState = QuestionUiState(
         nextQuestion = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. Lorem Iasdoigasökdfg asdkpfasdf asdfoas fas dfasoidf ",
         treeFound = false,
-        allQuestionsAsked = true,
+        allQuestionsAsked = false,
         showPossibleAnswers = false,
         possibleTreeList = listOf(
             Tree(1, "Birke", "Populus", "asasdf"),
