@@ -223,8 +223,7 @@ fun CloseButton(
             .width(200.dp),
         border = BorderStroke(2.dp, color = Color.Black),
         colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
-        onClick = {},
-        enabled = false){
+        onClick = {exitApplication()},){
         Text("Schließen", fontFamily = shantallSansRegularBold,)}
 }
 
@@ -235,3 +234,5 @@ fun CloseButton(
 fun MainScreenPreview() {
     MainMenuScreen(navController = rememberNavController())
 }
+
+expect fun exitApplication()
