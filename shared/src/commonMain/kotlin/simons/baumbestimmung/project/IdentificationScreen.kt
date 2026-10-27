@@ -316,43 +316,71 @@ fun IdentificationScreenContent(
 
             } else if (questionUiState.treeFound) {
 
-                Card(
+                Column (
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 50.dp),
-                    elevation = CardDefaults.cardElevation(2.dp))
-                {
+                        .padding(innerPadding)
+                        .padding(horizontal = 35.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
 
-                    Column(modifier = Modifier.padding(8.dp)) {
-                        Text(text = "Herzlichen Glückwunsch, der Baum wurde gefunden!", fontFamily = shantallSansRegular,)
-                        Text(text = "Lateinischer Name: ${questionUiState.possibleTreeList[0].latinName}",fontFamily = shantallSansRegular,)
-                        Text(text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}", fontFamily = shantallSansRegular,)
+                ) {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        border = BorderStroke(1.dp, Color.Black),
+                        elevation = CardDefaults.cardElevation(2.dp)
+                    )
+                    {
+
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text(
+                                text = "Herzlichen Glückwunsch! der Baum wurde gefunden!",
+                                fontFamily = shantallSansRegularBold,
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+
+                            Text(
+                                text = "Lateinischer Name: ${questionUiState.possibleTreeList[0].latinName}",
+                                fontFamily = shantallSansRegular,
+                            )
+                            Text(
+                                text = "Deutscher Name: ${questionUiState.possibleTreeList[0].name}",
+                                fontFamily = shantallSansRegular,
+                            )
+                        }
                     }
-                }
 
-                Button(
-                    border = BorderStroke(2.dp, color = Color.Black),
-                    colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
-                    onClick = onBackButton
-                ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
-
-            } else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
-
-                Column {
-                    Text(text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
-                        fontFamily = shantallSansRegular,)
+                    Spacer(modifier = Modifier.height(30.dp))
 
                     Button(
                         border = BorderStroke(2.dp, color = Color.Black),
                         colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
                         onClick = onBackButton
-                    ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
+                    ) {
+                        Text(
+                            text = "zurück zur letzten Frage",
+                            fontFamily = shantallSansRegularBold,
+                        )
+                    }
+                }
+            } else if (questionUiState.allQuestionsAsked && !questionUiState.treeFound) {
+
+                Column (
+                    modifier = Modifier
+                        .padding(horizontal = 35.dp)
+                        .fillMaxHeight(0.8f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+
+                ){
+                    Text(text = "Alle möglichen Fragen wurden gestellt. Der Baum konnte leider nicht Identifiziert werden. Möglicherweise ist der Baum nicht in der Datenbank",
+                        fontFamily = shantallSansRegularBold,)
+
+                    Spacer(modifier = Modifier.height(20.dp))
 
                     LazyColumn(
                         modifier = Modifier
-                            .fillMaxHeight(0.8f)
                             .fillMaxWidth()
-                            .background(Color.White)
+                            .fillMaxHeight(0.8f)
                     ) {
                         items(questionUiState.possibleTreeList) { tree ->
 
@@ -370,6 +398,13 @@ fun IdentificationScreenContent(
                             }
                         }
                     }
+                    Spacer(modifier=Modifier.height(30.dp))
+
+                    Button(
+                        border = BorderStroke(2.dp, color = Color.Black),
+                        colors = ButtonDefaults.buttonColors(buttonBackgroundColor),
+                        onClick = onBackButton
+                    ) { Text(text = "zurück zur letzten Frage", fontFamily = shantallSansRegularBold,) }
                 }
             }
         }
@@ -415,7 +450,7 @@ fun IdentificationScreenPreview(){
     val previewUIState: QuestionUiState = QuestionUiState(
         nextQuestion = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. Lorem Iasdoigasökdfg asdkpfasdf asdfoas fas dfasoidf ",
         treeFound = false,
-        allQuestionsAsked = false,
+        allQuestionsAsked = true,
         showPossibleAnswers = false,
         possibleTreeList = listOf(
             Tree(1, "Birke", "Populus", "asasdf"),
