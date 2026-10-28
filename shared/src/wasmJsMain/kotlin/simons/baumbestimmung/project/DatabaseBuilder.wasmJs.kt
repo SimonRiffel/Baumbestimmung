@@ -7,9 +7,15 @@ import kotlinx.coroutines.Dispatchers
 import org.w3c.dom.Worker
 
 actual fun getDatabase(): TreeDatabase {
-    return Room.databaseBuilder<TreeDatabase>(name = "treeDatabase.db")
-        .setDriver(WebWorkerSQLiteDriver(worker = Worker("sqlite-worker.js")))
-        .setQueryCoroutineContext(Dispatchers.Default)
-        .build()
 
+
+
+    return Room.databaseBuilder<TreeDatabase>(name = "treeDatabase.db")
+        .setDriver(WebWorkerSQLiteDriver(createWorker()))
+        .fallbackToDestructiveMigration(true)
+        .build()
 }
+
+@OptIn(ExperimentalWasmJsInterop::class)
+@JsFun("() => new Worker(new URL('sqlite-wasm-worker/worker.js', import.meta.url), {type: 'module'})")
+private external fun createWorker(): Worker

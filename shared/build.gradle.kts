@@ -84,6 +84,8 @@ kotlin {
         }
         wasmJsMain.dependencies {
             implementation(libs.androidx.sqlite.web)
+            implementation(npm("@sqlite.org/sqlite-wasm", version="3.50.1-build1"))
+            implementation(npm("sqlite-wasm-worker", project.file("src/wasmJsMain/sqlite-wasm-worker")))
         }
         jvmMain.dependencies {
             implementation(libs.androidx.sqlite.bundled)
