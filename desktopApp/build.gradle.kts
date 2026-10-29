@@ -21,8 +21,19 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Exe)
-            packageName = "simons.baumbestimmung.project"
+            packageName = "baumbestimmung"
             packageVersion = "0.0.1"
+
+            windows{
+                shortcut = true
+                menu = true
+                iconFile.set(project.file("icon2.ico"))
+            }
+
+            linux{
+                shortcut = true
+                iconFile.set(project.file("icon2.png"))
+            }
         }
     }
 }
