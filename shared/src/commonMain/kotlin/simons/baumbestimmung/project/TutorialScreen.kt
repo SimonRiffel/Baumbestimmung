@@ -64,7 +64,7 @@ fun TutorialScreen(navController: NavController) {
     { innerPadding ->
     Box(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         /**
          * Hintergrund

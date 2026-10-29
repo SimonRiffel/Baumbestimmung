@@ -121,7 +121,8 @@ fun IdentificationScreenContent(
         Box(
             modifier = Modifier
                 .background(Color.White)
-                .fillMaxSize(),
+                .fillMaxSize()
+                ,
         ) {
 
             Row(
