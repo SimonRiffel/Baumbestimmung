@@ -20,9 +20,9 @@ compose.desktop {
         mainClass = "simons.baumbestimmung.project.MainKt"
 
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Exe)
             packageName = "simons.baumbestimmung.project"
-            packageVersion = "1.0.0"
+            packageVersion = "0.0.1"
         }
     }
 }
