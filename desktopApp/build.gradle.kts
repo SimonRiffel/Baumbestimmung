@@ -22,7 +22,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Exe)
             packageName = "baumbestimmung"
-            packageVersion = "0.0.1"
+            packageVersion = "0.0.2"
 
             windows{
                 shortcut = true

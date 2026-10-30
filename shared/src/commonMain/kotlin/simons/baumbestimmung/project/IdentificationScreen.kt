@@ -193,7 +193,7 @@ fun IdentificationScreenContent(
                                 .border(1.dp, color = Color.Black)
                                 .fillMaxWidth(0.6f)
                                 .fillMaxHeight(0.5f)
-                                .background(Color.White)
+                                .background(Color.White.copy(alpha = 0.9f))
                                 .padding(10.dp)
                                 .verticalScroll(rememberScrollState())
                                 .wrapContentHeight(align = Alignment.CenterVertically),
@@ -208,7 +208,7 @@ fun IdentificationScreenContent(
                             contentDescription = null,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color.White)
+                                .background(Color.White.copy(alpha = 0.9f))
                                 .border(1.dp, Color.Black)
                                 .fillMaxHeight(0.5f),)
 
