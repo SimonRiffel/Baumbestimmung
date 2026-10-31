@@ -211,7 +211,6 @@ fun IdentificationScreenContent(
                                 .background(Color.White)
                                 .border(1.dp, Color.Black)
                                 .fillMaxHeight(0.5f),)
-
                     } else if (questionUiState.showPossibleAnswers) {
                         /**
                          * Mögliche Bäume
