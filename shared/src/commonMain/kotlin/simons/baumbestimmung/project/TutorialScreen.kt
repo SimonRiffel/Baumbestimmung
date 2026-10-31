@@ -154,7 +154,8 @@ fun TutorialScreen(navController: NavController) {
                         "Das kann entweder daran liegen, dass der Baum noch nicht in der Baumdatenbank enthalten ist oder " +
                         "daran, dass zwei Bäume bis auf eine Eigenschaft \"gleich\" sind und diese einzelne Eigenschaft übersprungen wurde",
                 modifier = Modifier
-                    .fillMaxWidth(0.7f),
+                    .fillMaxWidth(0.7f)
+                    .background(Color.White.copy(alpha = 0.6f) ),
                 fontFamily = shantallSansRegularBold,
                 textAlign = TextAlign.Center
             )
