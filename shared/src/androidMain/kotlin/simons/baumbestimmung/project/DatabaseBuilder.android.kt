@@ -14,7 +14,6 @@ lateinit var appContext: Context
  */
 actual fun getDatabase(): TreeDatabase {
 
-
     val dbFile = appContext.getDatabasePath("treeDatabase.db")
 
     //weil immer kaputt wenn DBfile getauscht - daten aus temp löschen!
@@ -24,7 +23,6 @@ actual fun getDatabase(): TreeDatabase {
         File(dbFile.parent, "treeDatabase.db-shm").delete()
         File(dbFile.parent, "treeDatabase.db-wal").delete()
     }
-
 
     val builder = Room.databaseBuilder<TreeDatabase>(
         context = appContext,
