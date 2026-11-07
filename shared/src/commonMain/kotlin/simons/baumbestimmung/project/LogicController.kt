@@ -61,11 +61,8 @@ class LogicController {
                 continue
             }
             val score = setScore(entries)
-            //println("F: CharID ${characteristicId} Score ${score}")
             if (score == treeListForUI.size) {
-                val allTheSame =
-                    dbController.getCharacteristicById(characteristicId)
-                println("F: CharID ${characteristicId}")
+                val allTheSame = dbController.getCharacteristicById(characteristicId)
                 eliminatedQuestions.add(allTheSame)
                 askedQuestionList.add(allTheSame)
                 continue
@@ -73,12 +70,8 @@ class LogicController {
             questionScoreList[characteristicId] = score
         }
         val bestScore = questionScoreList.minByOrNull { it.value }
-        //wegen Skip alles -> Back -> antwort -> findnextquestion Nullbug!
-        if (bestScore == null) {
-            currentQuestion == null
-            return null
-        }
-        val nextId = bestScore.key
+
+        val nextId = bestScore!!.key
         val nextQuestion = dbController.getCharacteristicById(nextId)
         currentQuestion = nextQuestion
         return nextQuestion
@@ -105,7 +98,6 @@ class LogicController {
      * Elimination der Bäume
      */
     suspend fun eliminateTreesByAnswer(userAnswer: Boolean): List<Tree> {
-        println("EL: Anfang, fragen teilen")
         val questionId = currentQuestion!!.characteristicId
         val treesWithChosenChar = dbController.getTreeCharsByCharacteristic(questionId, userAnswer)
 
@@ -116,30 +108,8 @@ class LogicController {
 
         possibleTreeCharList = remainingTreeChars.toMutableList()
         treeListForUI = remainingTreesForUI.toMutableList()
-
-        println("EL: currentQuestion zu Listen hinzufügen")
-
         eliminatedQuestions.add(currentQuestion!!)
         askedQuestionList.add(currentQuestion!!)
-
-        println("EL: Eliminierte Fragen.size:${eliminatedQuestions.size}")
-        for (questions in eliminatedQuestions){
-            println("EL: Eliminierte Fragen: ${questions.characteristicId}")
-        }
-        println("EL: Asked Questions.size. ${askedQuestionList.size}")
-        for (questions in askedQuestionList){
-            println("EL: Asked Questions: ${questions.characteristicId}")
-        }
-
-        println("EL:currentQuestion ${currentQuestion!!.characteristicId} ${currentQuestion!!.question}")
-        for (char in eliminatedQuestions){
-            println("EL: Char in Eliminated: ${char.characteristicId} ${char.question}")
-        }
-
-        println("El: AskedQuestions.size ${askedQuestionList.size}")
-        println("EL: MaxQuestions $maxQuestions")
-        println("EL: CurrentQuestion ${currentQuestion!!.question}")
-
 
         if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions) {
             findNextQuestion()
@@ -150,21 +120,7 @@ class LogicController {
             historyTrees.add(HistoryStepTree(eliminatedQuestions.toList(), eliminatedTreesForUi, false))
         }
 
-            eliminatedQuestions.clear()
-
-        println("ELend: HistoryTreeChars.questionsize: ${historyTreeChars.size}")
-
-        println("ELend: Eliminierte Fragen.size:${eliminatedQuestions.size}")
-        for (questions in eliminatedQuestions){
-            println("ELend: Eliminierte Fragen: ${questions.characteristicId}")
-        }
-        println("ELend: Asked Questions.size. ${askedQuestionList.size}")
-        for (questions in askedQuestionList){
-            println("EL: Asked Questions: ${questions.characteristicId}")
-        }
-        println("ELend: CurrentQUestion after find: ${currentQuestion!!.question}")
-
-
+        eliminatedQuestions.clear()
         return treeListForUI
     }
 
@@ -180,7 +136,7 @@ class LogicController {
         historyTrees.add(HistoryStepTree(eliminatedQuestions.toList(), emptyList(), true))
 
         eliminatedQuestions = emptyList<Characteristic>().toMutableList()
-        println("LCONSkip before findNextQuestion, askedQuestions.size: ${askedQuestionList.size} ")
+
         if (askedQuestionList.size != maxQuestions) {
             findNextQuestion()
         }
@@ -191,12 +147,9 @@ class LogicController {
      * Zurück
      */
     suspend fun onBack () {
-
         if (historyTreeChars.isNotEmpty()) {
             val previousStepTreeChars = historyTreeChars.last()
-            println("B: previousStepQuestions.size: ${previousStepTreeChars.question.size}")
             val previousStepTree = historyTrees.last()
-            //println("previousQuestion: ${previousStepTree.question}")
             askedQuestionList.removeAll(previousStepTreeChars.question)
             possibleTreeCharList.addAll(previousStepTreeChars.eliminatedTrees)
             treeListForUI.addAll(previousStepTree.eliminatedTrees)

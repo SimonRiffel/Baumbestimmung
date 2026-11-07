@@ -36,9 +36,6 @@ class QuestionViewModel (
      * Methode um die Antwort auf die Frage zu verarbeiten
      */
     fun handleAnswer(userAnswer: Boolean) {
-        println("Klick: Answer: $userAnswer")
-        println("UIKlick:AskedQuestions: ${uiState.value.askedQuestions.size}")
-        println("UIKlick: MaxQuestions: ${logicController.maxQuestions}")
         viewModelScope.launch {
 
             _uiState.value = _uiState.value.copy(
@@ -64,9 +61,6 @@ class QuestionViewModel (
      * Verarbeitet "überspringen"
      */
     fun handleSkip() {
-        println("Klick: Skip")
-        println("UISkip:AskedQuestions: ${uiState.value.askedQuestions.size}")
-        println("UISkip: MaxQuestions: ${logicController.maxQuestions}")
         viewModelScope.launch {
             logicController.onSkip()
             if (uiState.value.askedQuestions.size >= logicController.maxQuestions) {
@@ -106,7 +100,6 @@ class QuestionViewModel (
      * verarbeitet zurück
      */
     fun onBack() {
-        println("Klick: Back")
         viewModelScope.launch {
             logicController.onBack()
             _uiState.value = _uiState.value.copy(
@@ -118,13 +111,11 @@ class QuestionViewModel (
                 treeFound = false
             )
             setAskedQuestions()
-            if (uiState.value.askedQuestions.size == 0) {
+            if (uiState.value.askedQuestions.isEmpty()) {
                 _uiState.value = _uiState.value.copy(
                     backPossible = false
                 )
             }
-
-
         }
     }
 
