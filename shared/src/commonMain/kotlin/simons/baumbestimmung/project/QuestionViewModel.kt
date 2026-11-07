@@ -52,7 +52,7 @@ class QuestionViewModel (
                 _uiState.value = _uiState.value.copy(
                     treeFound = true
                 )
-            } else if (uiState.value.askedQuestions.size == logicController.maxQuestions + 1) {
+            } else if (uiState.value.askedQuestions.size == logicController.maxQuestions ) {
                 _uiState.value = _uiState.value.copy(
                     allQuestionsAsked = true
                 )

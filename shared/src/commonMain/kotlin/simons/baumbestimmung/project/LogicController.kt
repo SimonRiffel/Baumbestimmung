@@ -141,7 +141,7 @@ class LogicController {
         println("EL: CurrentQuestion ${currentQuestion!!.question}")
 
 
-        if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions +1) {
+        if (treeListForUI.size != 1 && askedQuestionList.size != maxQuestions) {
             findNextQuestion()
         }
 
