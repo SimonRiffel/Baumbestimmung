@@ -20,7 +20,7 @@ import androidx.room3.RoomDatabaseConstructor
 
 
 /**
- * Room-Datenbank - Room generiert TreeDatabase_Impl automatisch
+ * Room-Datenbank - Room generiert TreeDatabase_Impl
  * fun: getDao: Room holt den DBDao
  */
 @ConstructedBy(DatabaseBuilder::class)
