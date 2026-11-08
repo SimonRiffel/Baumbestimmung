@@ -19,11 +19,8 @@ import androidx.room3.RoomDatabaseConstructor
 )
 
 
-
-
-
 /**
- * Roomaufruf
+ * Room-Datenbank - Room generiert TreeDatabase_Impl automatisch
  * fun: getDao: Room holt den DBDao
  */
 @ConstructedBy(DatabaseBuilder::class)
@@ -32,7 +29,7 @@ abstract class TreeDatabase : RoomDatabase() {
 }
 
 /**
- * Expected RoomDatabaseBuilder
+ * Expect DatenbankKonstruktor
  */
 expect object DatabaseBuilder : RoomDatabaseConstructor<TreeDatabase> {
     override fun initialize(): TreeDatabase
@@ -40,6 +37,6 @@ expect object DatabaseBuilder : RoomDatabaseConstructor<TreeDatabase> {
 
 
 /**
- * expect funktion zu getten der Datenbank für den Konstruktor
+ * expect funktion, erstellt und liefert Datenbank-Instanz
  */
 expect fun getDatabase(): TreeDatabase

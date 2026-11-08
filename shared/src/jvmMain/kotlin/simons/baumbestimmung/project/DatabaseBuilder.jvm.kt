@@ -23,9 +23,9 @@ actual fun getDatabase(): TreeDatabase {
         val resourceStream = Thread.currentThread().contextClassLoader?.getResourceAsStream("treeDatabase.db")
             ?: object {}.javaClass.classLoader?.getResourceAsStream("treeDatabase.db")
 
-        resourceStream?.use {
-            input -> dbFile.outputStream().use {
-                output -> input.copyTo(output)
+        resourceStream?.use { input ->
+            dbFile.outputStream().use { output ->
+                input.copyTo(output)
             }
         }
     }
