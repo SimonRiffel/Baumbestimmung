@@ -11,7 +11,6 @@ import java.io.File
 actual fun getDatabase(): TreeDatabase {
     val dbFile = File(System.getProperty("java.io.tmpdir"), "treeDatabase.db")
 
-
     //weil immer kaputt wenn DBfile getauscht - daten aus temp löschen!
     if (dbFile.exists()) {
         dbFile.delete()
@@ -24,16 +23,14 @@ actual fun getDatabase(): TreeDatabase {
         val resourceStream = Thread.currentThread().contextClassLoader?.getResourceAsStream("treeDatabase.db")
             ?: object {}.javaClass.classLoader?.getResourceAsStream("treeDatabase.db")
 
-        resourceStream?.use { input ->
-            dbFile.outputStream().use { output ->
-                input.copyTo(output)
+        resourceStream?.use {
+            input -> dbFile.outputStream().use {
+                output -> input.copyTo(output)
             }
         }
     }
 
-    return Room.databaseBuilder<TreeDatabase>(
-        name = dbFile.absolutePath,
-    )
+    return Room.databaseBuilder<TreeDatabase>(name = dbFile.absolutePath,)
         .setQueryCoroutineContext(Dispatchers.IO)
         .setDriver(BundledSQLiteDriver())
         .fallbackToDestructiveMigration()

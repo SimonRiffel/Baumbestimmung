@@ -24,10 +24,7 @@ actual fun getDatabase(): TreeDatabase {
         File(dbFile.parent, "treeDatabase.db-wal").delete()
     }
 
-    val builder = Room.databaseBuilder<TreeDatabase>(
-        context = appContext,
-        name = dbFile.absolutePath
-    )
+    val builder = Room.databaseBuilder<TreeDatabase>(context = appContext, name = dbFile.absolutePath)
 
     builder.createFromAsset("treeDatabase.db")
     builder.fallbackToDestructiveMigration()
