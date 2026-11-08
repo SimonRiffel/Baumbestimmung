@@ -19,6 +19,18 @@ import androidx.room3.RoomDatabaseConstructor
 )
 
 
+
+
+
+/**
+ * Roomaufruf
+ * fun: getDao: Room holt den DBDao
+ */
+@ConstructedBy(DatabaseBuilder::class)
+abstract class TreeDatabase : RoomDatabase() {
+    abstract fun getDao(): DatabaseDao
+}
+
 /**
  * Expected RoomDatabaseBuilder
  */
@@ -31,16 +43,3 @@ expect object DatabaseBuilder : RoomDatabaseConstructor<TreeDatabase> {
  * expect funktion zu getten der Datenbank für den Konstruktor
  */
 expect fun getDatabase(): TreeDatabase
-
-
-/**
- * Roomaufruf
- * fun: getDao: Room holt den DBDao
- */
-@ConstructedBy(DatabaseBuilder::class)
-abstract class TreeDatabase : RoomDatabase() {
-    abstract fun getDao(): DatabaseDao
-}
-
-
-
